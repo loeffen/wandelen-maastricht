@@ -115,7 +115,7 @@ function arrows(a){arrow.replaceChildren();let acc=0,nx=60;for(let i=1;i<a.lengt
 function view(){let xs=[],ys=[];
  if(whole||cur===N-1){D.legs.flat().forEach(p=>{xs.push(p[0]);ys.push(p[1])})}
  else{D.legs[cur].forEach(p=>{xs.push(p[0]);ys.push(p[1])})}
- if(typeof me!=='undefined'&&me&&!whole){xs.push(me[0]);ys.push(me[1])}
+ if(typeof me!=='undefined'&&me&&!whole&&cur<N-1&&lineDist(me,D.legs[cur])<500){xs.push(me[0]);ys.push(me[1])}
  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const r=svg.clientWidth/Math.max(svg.clientHeight,1)||1.5, min=whole?0:260;
  let w=Math.max(x1-x0,min),h=Math.max(y1-y0,min*0.6);const cx=(x0+x1)/2,cy=(y0+y1)/2;
@@ -133,7 +133,7 @@ function render(){
  else{$('go').hidden=true;$('legInfo').textContent='De hele route'}
  $('prev').disabled=cur===0; $('next').disabled=cur===N-1; $('next').textContent=cur===N-2?'Aankomst →':'Volgende →';
  $('dots').querySelectorAll('button').forEach((b,i)=>b.className=i===cur?'cur':i<cur?'done':'');
- view(); stopSpeak();
+ view(); stopSpeak(); if(typeof me!=='undefined'&&me)onPos(null);
  try{localStorage.setItem('gids1-stop',cur)}catch(e){}
 }
 function go(i,auto){cur=Math.max(0,Math.min(N-1,i));whole=false;$('zoomBtn').textContent='Hele route';render();window.scrollTo({top:0,behavior:'smooth'});if(auto){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}speak()}}
@@ -166,12 +166,13 @@ function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((
 function lineDist(p,a){let m=1e9;for(let i=1;i<a.length;i++)m=Math.min(m,segDist(p,a[i-1],a[i]));return m}
 function status(txt,warn){const s=$('status');s.hidden=!txt;s.textContent=txt||'';s.className='status'+(warn?' warn':'')}
 function onPos(pos){
- me=toXY(pos.coords.latitude,pos.coords.longitude); acc=pos.coords.accuracy||0;
+ if(pos){me=toXY(pos.coords.latitude,pos.coords.longitude); acc=pos.coords.accuracy||0}
+ if(!me)return;
  gMe.style.display=''; dot.setAttribute('cx',me[0]);dot.setAttribute('cy',me[1]);accC.setAttribute('cx',me[0]);accC.setAttribute('cy',me[1]);accC.setAttribute('r',Math.min(acc,80));
  svg.appendChild(gMe);
  if(cur>=N-1){status('Je bent er. Fijne dag nog!');return}
  const nxt=S[cur+1], d=Math.hypot(me[0]-nxt.xy[0],me[1]-nxt.xy[1]);
- if(d<Math.max(25,Math.min(acc,40))){go(cur+1,true);return}
+ if(pos&&d<Math.max(25,Math.min(acc,40))){go(cur+1,true);return}
  const off=lineDist(me,D.legs[cur]);
  if(off>Math.max(60,acc*1.5)){status(`Je lijkt van de route af (± ${Math.round(off/10)*10} m). Loop terug naar de rode lijn op de kaart.`,true)}
  else status(`Nog ± ${Math.round(d/10)*10} m naar ${cur+1===N-1?'het station':'stop '+(cur+1)+' · '+nxt.name}`);
