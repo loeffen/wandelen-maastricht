@@ -55,6 +55,13 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 120px}
 .stop h2{font-size:clamp(24px,5.5vw,30px)}
 .listen{display:flex;align-items:center;gap:10px;margin:16px 0 6px;width:100%;justify-content:center;min-height:52px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
 .listen.on{background:var(--slate)}
+.voice{margin:4px 0 10px;font-size:14px;color:var(--mut)}
+.voice summary{cursor:pointer;padding:6px 0}
+.voice .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.voice select,.voice button{font:inherit;font-size:15px;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.voice select#vSel{flex:1 1 220px}
+.voice p{margin:6px 0 0;font-size:13px}
+
 .story{font-family:"Crimson Text",Georgia,serif;font-size:20px;line-height:1.5;margin:12px 0 0}
 .go{margin-top:16px;border-left:4px solid var(--acc);background:var(--m-bg);border-radius:0 12px 12px 0;padding:12px 14px}
 .go b{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-bottom:2px}
@@ -70,6 +77,10 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 120px}
     <button class="startgps" id="startgps" type="button">📍 Start de wandeling: volg mijn locatie</button>
     <div class="status" id="status" hidden></div>
     <button class="listen" id="listen" type="button"><span id="lIcon">▶</span><span id="lText">Voorlezen</span></button>
+    <details class="voice" id="voiceBox"><summary>Stem en tempo</summary>
+      <div class="row"><select id="vSel" aria-label="Stem"></select><select id="vRate" aria-label="Tempo"><option value="0.85">Rustig</option><option value="0.95">Normaal</option><option value="1.05">Vlot</option></select><button id="vTry" type="button">Probeer</button></div>
+      <p>De gids kiest zelf de mooiste Nederlandse stem op je telefoon. Klinkt die nog robotachtig, download dan een betere stem. <b>iPhone:</b> Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands, en kies een stem met <i>(Verbeterd)</i> of <i>(Premium)</i>. <b>Android:</b> Instellingen › Tekst-naar-spraak › Google › Nederlands downloaden. Laad daarna deze pagina opnieuw.</p>
+    </details>
     <p class="story" id="story"></p>
     <div class="go" id="go"><b id="goHead">Loop zo</b><span id="goText"></span></div>
   </article>
@@ -144,15 +155,46 @@ $('next').addEventListener('click',()=>go(cur+1));
 $('zoomBtn').addEventListener('click',()=>{whole=!whole;$('zoomBtn').textContent=whole?'Dit traject':'Hele route';view()});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 new ResizeObserver(view).observe(svg);
+// ---- stem: de mooiste Nederlandse stem van het toestel, met uitspraakhulp
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const NOVELTY=/^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|good news|jester|organ|superstar|trinoids|whisper|zarvox|fred|junior|kathy|ralph)\b/i;
+function vScore(v){const n=v.name+' '+(v.voiceURI||'');let s=/^nl[-_]nl/i.test(v.lang)?10:6;
+ if(/premium/i.test(n))s+=60;if(/enhanced|verbeterd|neural|natural|online/i.test(n))s+=45;if(/siri/i.test(n))s+=40;if(/google/i.test(n))s+=30;if(/microsoft/i.test(n))s+=20;
+ if(NOVELTY.test(v.name))s-=100;return s}
+let voices=[],voice=null,rate=+(LS.get('gids-tempo')||0.95);
+function loadVoices(){let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
+ voices=all.filter(v=>/^nl/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
+ const saved=LS.get('gids-stem');voice=voices.find(v=>v.voiceURI===saved)||voices[0]||null;
+ const sel=$('vSel');sel.textContent='';
+ if(!voices.length){const o=document.createElement('option');o.textContent='Standaardstem';sel.appendChild(o);return}
+ voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/\s*\((?:Nederlands|Dutch).*$/i,'')+(/be/i.test(v.lang)?' · Vlaams':'')+(NOVELTY.test(v.name)?' · grappig':'');if(v===voice)o.selected=true;sel.appendChild(o)})}
+try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
+$('vRate').value=String(rate);
+$('vSel').addEventListener('change',e=>{voice=voices.find(v=>v.voiceURI===e.target.value)||voice;LS.set('gids-stem',voice?voice.voiceURI:'')});
+$('vRate').addEventListener('change',e=>{rate=+e.target.value;LS.set('gids-tempo',rate)});
+$('vTry').addEventListener('click',()=>sayAll(['Welkom in Maastricht. Over ongeveer driehonderd meter sla je linksaf, naar de Sint-Servaasbasiliek.'],()=>{}));
+const ORD=['','eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
+function forSpeech(t){return t
+ .replace(/\s*\((?:\d+|stop \d+)\)/g,'')
+ .replace(/±\s*/g,'ongeveer ').replace(/†\s*/g,'gestorven ')
+ .replace(/\b(\d{1,2})e(?=\s+(?:eeuw|keer|plek|kerk|stadsmuur|muur))/g,(m,n)=>ORD[+n]||m)
+ .replace(/(\d)\s*[–-]\s*(\d)/g,'$1 tot $2')
+ .replace(/(\d+(?:,\d+)?)\s*km\b/g,'$1 kilometer').replace(/(\d+)\s*m\b/g,'$1 meter')
+ .replace(/\bca\.\s*/g,'ongeveer ').replace(/\bv\.\s?Chr\./g,'voor Christus').replace(/\bn\.\s?Chr\./g,'na Christus').replace(/\bSt\.\s/g,'Sint ')
+ .replace(/\s*[·•]\s*/g,', ').replace(/\s*—\s*/g,', ').replace(/[“”„"]/g,'')}
+function chunks(t){return (forSpeech(t).match(/[^.!?;:]+[.!?;:]*["')]*\s*/g)||[t]).map(s=>s.trim()).filter(Boolean)}
+function sayAll(parts,done){try{speechSynthesis.cancel()}catch(e){}
+ const list=parts.flatMap(chunks);if(!list.length){done();return}
+ list.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);u.lang=voice?voice.lang:'nl-NL';if(voice)u.voice=voice;u.rate=rate;u.pitch=1;
+  if(i===list.length-1)u.onend=u.onerror=done;speechSynthesis.speak(u)})}
 // voorlezen: Claude-stem als die er is, anders de stem van het toestel
 function setBtn(on){speaking=on;$('listen').classList.toggle('on',on);$('lIcon').textContent=on?'■':'▶';$('lText').textContent=on?'Stoppen':'Voorlezen'}
-function text(){const s=S[cur];return s.story+(cur<N-1?' Daarna. '+s.go:'')}
 function stopSpeak(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn(false)}
 async function speak(){
  if(speaking){stopSpeak();return}
  setBtn(true);
  if(tts){try{await tts.speak([{text:S[cur].story,language:'nl'},...(cur<N-1?[{text:'Daarna. '+S[cur].go,language:'nl'}]:[])]);setBtn(false);return}catch(e){if(e&&e.code==='viewer_stopped'){setBtn(false);return}}}
- try{const u=new SpeechSynthesisUtterance(text());u.lang='nl-NL';const v=speechSynthesis.getVoices().find(v=>/^nl/i.test(v.lang));if(v)u.voice=v;u.rate=0.95;u.onend=u.onerror=()=>setBtn(false);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){setBtn(false);$('lText').textContent='Voorlezen lukt hier niet'}
+ try{const s=S[cur];sayAll([s.story,...(cur<N-1?['Daarna.',s.go]:[])],()=>setBtn(false))}catch(e){setBtn(false);$('lText').textContent='Voorlezen lukt hier niet'}
 }
 $('listen').addEventListener('click',speak);
 
@@ -181,7 +223,7 @@ function onPos(pos){
 function onErr(e){if(e.code!==1&&me)return;status(e.code===1?'Locatie niet toegestaan. Zet locatie aan voor deze site in je instellingen, of tik zelf op Volgende.':'Locatie nog niet gevonden… even geduld.',e.code===1)}
 async function startGPS(){
  if(started)return; started=true; $('startgps').textContent='📍 Locatie staat aan'; $('startgps').disabled=true;
- try{const u=new SpeechSynthesisUtterance('De wandeling begint.');u.lang='nl-NL';speechSynthesis.speak(u)}catch(e){}
+ try{sayAll(['De wandeling begint.'],()=>{})}catch(e){}
  try{lock=await navigator.wakeLock.request('screen');document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&started){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}})}catch(e){}
  if(!('geolocation' in navigator)){status('Deze browser kan je locatie niet volgen. Tik zelf op Volgende.',true);return}
  status('Locatie zoeken…');
