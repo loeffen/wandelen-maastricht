@@ -281,7 +281,7 @@ function shareText(){const m=summary(),note=($('fNote').value||'').trim();
 function showFinish(on){
  $('finish').hidden=!on; $('startgps').hidden=on&&!started; if(!on)return;
  if(!LS.get(K+'t1'))LS.set(K+'t1',String(nowT()));
- try{const g=JSON.parse(LS.get('wm-gelopen')||'{}');if(!g[CH]){g[CH]=new Date().toISOString().slice(0,10);LS.set('wm-gelopen',JSON.stringify(g))}}catch(e){}
+ try{const g=JSON.parse(LS.get('wm-gelopen')||'{}');const W=CH+'.1';if(g[CH]){g[W]=g[W]||g[CH];delete g[CH]}if(!g[W]){g[W]=new Date().toISOString().slice(0,10);}{LS.set('wm-gelopen',JSON.stringify(g))}}catch(e){}
  const m=summary();$('fKm').textContent=m.km;$('fTime').textContent=m.dur||'–';$('fStops').textContent=m.stops;
  $('fNote').value=LS.get(K+'note')||'';
  $('fMail').href='mailto:?subject='+encodeURIComponent('Wandeling: '+TITLE)+'&body='+encodeURIComponent(shareText());

@@ -17,7 +17,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",sy
 .hero{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px}
 .hero .lab{font-size:15px;opacity:.8}
 .hero .num{font-size:48px;font-weight:600;line-height:1.1}
-.dots{display:grid;grid-template-columns:repeat(19,1fr);gap:5px;margin-top:14px;max-width:520px}
+.sub{font-size:16px;opacity:.9;margin-top:2px}
+.dots{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:14px;max-width:560px}
 .dots span{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22)}
 .dots span.on{background:#ffd8a8}.dots span.nx{box-shadow:0 0 0 2px #fff inset}
 main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
@@ -27,10 +28,14 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btns a,.btns button{min-height:48px;border-radius:12px;font:inherit;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btns .main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btns .main.wait{background:none;border-style:dashed;border-color:var(--line);color:var(--mut);pointer-events:none;font-weight:500}
+.next .note{font-size:14px;color:var(--mut);margin:10px 0 0}
 h3{font-size:15px;color:var(--mut);font-weight:500;margin:18px 4px 6px}
 .row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;margin-bottom:6px}
-.row button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-size:20px;color:var(--acc);cursor:pointer}
-.row.done button{background:var(--acc);border-color:var(--acc);color:#fff}
+.w{display:flex;gap:6px;flex:none}
+.w button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font:600 16px/1 inherit;color:var(--acc);cursor:pointer}
+.w button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.res .w{flex-wrap:wrap;flex:1;justify-content:flex-end}.res .w button{width:36px;height:36px;font-size:14px}
 .row .n{width:26px;font-weight:600;color:var(--acc);text-align:right}
 .row .t{flex:1}.row .t a{color:inherit;text-decoration:none}.row .t small{display:block;color:var(--mut);font-size:13px}
 .row.done .t{color:var(--mut)}
@@ -42,54 +47,71 @@ footer{font-size:13px;color:var(--mut);margin-top:20px}footer a{color:var(--acc)
 <body>
 <div class="hero">
   <div class="lab">Biografie van Maastricht · gelopen</div>
-  <div class="num" id="count">0 van 37</div>
+  <div class="num" id="count">0 van 78</div>
+  <div class="sub" id="sub">wandelingen · 0 van 37 hoofdstukken af</div>
   <div class="dots" id="dots" aria-hidden="true"></div>
 </div>
 <main>
   <div class="next" id="next">
-    <div class="lab" id="nextLab">Volgende hoofdstuk</div>
+    <div class="lab" id="nextLab">Volgende wandeling</div>
     <h2 id="nextTitle">…</h2>
     <div class="btns"><a class="main" id="nextOpen" href="#">Open de gids</a><button id="nextDone" type="button">✓ Gelopen</button></div>
+    <p class="note" id="nextNote" hidden>Deze gids maak ik nog. Alleen de hoofdstukken met een gids zijn nu te openen.</p>
   </div>
   <div class="btns"><button id="share" type="button">Deel mijn voortgang</button><button id="undo" type="button">Ongedaan maken</button></div>
-  <h3>Alle hoofdstukken</h3>
+  <h3>Alle hoofdstukken · tik op een rondje per wandeling</h3>
   <div id="list"></div>
   <p class="tip" id="tip"><b>Op je beginscherm:</b> open deze pagina in Safari, tik op Deel <span aria-hidden="true">⎙</span> en kies <i>Zet op beginscherm</i>. Open daarna je wandelingen altijd via dat icoon, dan blijft je voortgang op één plek bewaard.</p>
   <footer><a href="../">Overzicht van de wandelingen</a> · voortgang wordt alleen op deze telefoon bewaard.</footer>
 </main>
 <script>
 const KEY='wm-gelopen';
+const W=[1,1,1,1,2,2,2,3,1,3,1,1,1,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,1];
 const FALLBACK=["De brug, het castellum en de eerste muur","Sint Servaas en het Vrijthof","Markt, handel en ambacht","De muur van 1229","Kloosters en kerken","Wyck, de stad aan de overkant","Het Jekerdal","Vesting Maastricht","D'Artagnan en de belegeringen","Sint-Pietersberg en Fort Sint Pieter","Zuid-Willemsvaart en het Bassin","Regout en de Sphinx","Spoor en station","Kanalen en havens","Borgharen en de Grensmaas","Itteren","Amby en de Geusselt","Heer en Scharn","Heugem","Sint Pieter, dorp onder de berg","Wolder en Oud-Caberg","Villapark en de singels","Wittevrouwenveld","Mariaberg en Brusselsepoort","Malberg en Pottenberg","Daalhof en de Dousberg","Caberg en Belfort","Nazareth en Limmel","Wyckerpoort en Heugemerveld","Campagne en Biesland","Céramique","Randwyck","De Groene Loper","Belvédère","De Maasoevers","De groene rand","Slot: van Bunde naar het Vrijthof"];
-let CH=FALLBACK.map((t,i)=>({nr:i+1,titel:t,url:i<2?`../hoofdstuk-${i+1}/`:null}));
+let CH=FALLBACK.map((t,i)=>({nr:i+1,titel:t,w:W[i],url:i<2?`../hoofdstuk-${i+1}/`:null})),RES=9;
+const walks=()=>CH.flatMap(c=>Array.from({length:c.w},(_,k)=>({id:c.nr+'.'+(k+1),c,k:k+1})));
+const TOTAL=()=>walks().length+RES;
 const $=id=>document.getElementById(id);
-const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+function get(){let g;try{g=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){g={}}
+ let ch=false;for(const k of Object.keys(g))if(/^\d+$/.test(k)){if(!g[k+'.1'])g[k+'.1']=g[k];delete g[k];ch=true}
+ if(ch)set(g);return g}
 const set=g=>{try{localStorage.setItem(KEY,JSON.stringify(g))}catch(e){}};
 const today=()=>new Date().toISOString().slice(0,10);
 const fmt=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});
+const wname=x=>x.c.w>1?`hoofdstuk ${x.c.nr}, wandeling ${x.k} van ${x.c.w}`:`hoofdstuk ${x.c.nr}`;
 let lastToggled=null;
-function toggle(n){const g=get();if(g[n]){lastToggled={n,was:g[n]};delete g[n]}else{lastToggled={n,was:null};g[n]=today()}set(g);render()}
+function toggle(id){const g=get();if(g[id]){lastToggled={id,was:g[id]};delete g[id]}else{lastToggled={id,was:null};g[id]=today()}set(g);render()}
 function render(){
- const g=get(),T=CH.length,done=CH.filter(c=>g[c.nr]).length,nx=CH.find(c=>!g[c.nr]);
- $('count').textContent=nx?`${done} van ${T}`:`Alle ${T}!`;
- $('dots').innerHTML=CH.map(c=>`<span class="${g[c.nr]?'on':nx&&c.nr===nx.nr?'nx':''}"></span>`).join('');
- if(nx){$('nextLab').textContent=`Volgende · hoofdstuk ${nx.nr}`;$('nextTitle').textContent=nx.titel;
-  $('nextOpen').href=nx.url||'../';$('nextOpen').textContent=nx.url?'Open de gids':'Gids volgt nog';$('nextDone').hidden=false;$('nextDone').onclick=()=>toggle(nx.nr)}
- else{$('nextLab').textContent='Klaar';$('nextTitle').textContent='Je hebt heel Maastricht gelopen.';$('nextOpen').href='../';$('nextOpen').textContent='Overzicht';$('nextDone').hidden=true}
+ const g=get(),ws=walks(),T=TOTAL(),done=Object.keys(g).filter(k=>g[k]).length,
+  chDone=CH.filter(c=>ws.filter(x=>x.c===c).every(x=>g[x.id])).length,nx=ws.find(x=>!g[x.id]);
+ $('count').textContent=`${done} van ${T}`;
+ $('sub').textContent=`wandelingen gelopen · ${chDone} van ${CH.length} hoofdstukken af`;
+ const res=Array.from({length:RES},(_,i)=>'R.'+(i+1));
+ $('dots').innerHTML=ws.map(x=>`<span class="${g[x.id]?'on':nx&&x.id===nx.id?'nx':''}"></span>`).join('')+res.map(r=>`<span class="${g[r]?'on':''}" style="opacity:.6"></span>`).join('');
+ if(nx){$('nextLab').textContent='Volgende · '+wname(nx);$('nextTitle').textContent=nx.c.titel;
+  $('nextOpen').href=nx.c.url||'../';$('nextOpen').textContent=nx.c.url?'Open de gids':'Gids nog niet klaar';$('nextOpen').classList.toggle('wait',!nx.c.url);$('nextDone').hidden=false;$('nextNote').hidden=!!nx.c.url;$('nextDone').onclick=()=>toggle(nx.id)}
+ else{$('nextLab').textContent='Klaar';$('nextTitle').textContent='Alle hoofdstukken gelopen.';$('nextOpen').href='../';$('nextOpen').textContent='Overzicht';$('nextDone').hidden=true}
  $('undo').disabled=!lastToggled;$('undo').style.opacity=lastToggled?1:.4;
  $('list').innerHTML='';
- CH.forEach(c=>{const on=!!g[c.nr],r=document.createElement('div');r.className='row'+(on?' done':'')+(c.url?'':' off');
-  r.innerHTML=`<button type="button" aria-label="${on?'Gelopen':'Niet gelopen'}: hoofdstuk ${c.nr}">${on?'✓':''}</button><span class="n">${c.nr}</span><span class="t"><a></a><small></small></span>`;
-  r.querySelector('a').textContent=c.titel;r.querySelector('a').href=c.url||'#';
-  r.querySelector('small').textContent=on?'Gelopen op '+fmt(g[c.nr]):c.url?'Gids online':'Nog in de maak';
-  r.querySelector('button').onclick=()=>toggle(c.nr);$('list').appendChild(r)});
+ const row=(cls,nr,titel,url,small,btns)=>{const r=document.createElement('div');r.className='row '+cls;
+  r.innerHTML=`<span class="n">${nr}</span><span class="t"><a></a><small></small></span><span class="w"></span>`;
+  r.querySelector('a').textContent=titel;r.querySelector('a').href=url||'#';r.querySelector('small').textContent=small;
+  btns.forEach(b=>r.querySelector('.w').appendChild(b));$('list').appendChild(r)};
+ const btn=(id,txt,label)=>{const b=document.createElement('button');b.type='button';const on=!!g[id];b.className=on?'on':'';b.textContent=on?'✓':txt;b.setAttribute('aria-label',(on?'Gelopen: ':'Niet gelopen: ')+label);b.onclick=()=>toggle(id);return b};
+ CH.forEach(c=>{const mine=ws.filter(x=>x.c===c),n=mine.filter(x=>g[x.id]).length,all=n===c.w;
+  const small=all?'Gelopen op '+fmt(g[mine[mine.length-1].id]):(c.w>1?`${n} van ${c.w} wandelingen`:(c.url?'Gids online':'Gids nog niet klaar'));
+  row((all?'done':'')+(c.url?'':' off'),c.nr,c.titel,c.url,small,mine.map(x=>btn(x.id,c.w>1?String(x.k):'',wname(x))))});
+ const rn=res.filter(r=>g[r]).length;
+ row('res off','R','Reservewandelingen',null,`${rn} van ${RES} · inhalen, slecht weer of nog eens`,res.map((r,i)=>btn(r,String(i+1),'reserve '+(i+1))));
 }
-$('undo').onclick=()=>{if(!lastToggled)return;const g=get();if(lastToggled.was)g[lastToggled.n]=lastToggled.was;else delete g[lastToggled.n];set(g);lastToggled=null;render()};
-$('share').onclick=async()=>{const g=get(),done=CH.filter(c=>g[c.nr]);const text=`Biografie van Maastricht: ${done.length} van ${CH.length} hoofdstukken gelopen.`+(done.length?`\nLaatst: ${done[done.length-1].titel}.`:'')+`\n${location.origin}/wandelen-maastricht/`;
+$('undo').onclick=()=>{if(!lastToggled)return;const g=get();if(lastToggled.was)g[lastToggled.id]=lastToggled.was;else delete g[lastToggled.id];set(g);lastToggled=null;render()};
+$('share').onclick=async()=>{const g=get(),ws=walks(),n=Object.keys(g).length,ch=CH.filter(c=>ws.filter(x=>x.c===c).every(x=>g[x.id]));
+ const text=`Biografie van Maastricht: ${n} van ${TOTAL()} wandelingen gelopen, ${ch.length} van ${CH.length} hoofdstukken af.`+(ch.length?`\nLaatst af: ${ch[ch.length-1].titel}.`:'')+`\n${location.origin}/wandelen-maastricht/`;
  if(navigator.share){try{await navigator.share({title:'Mijn wandelvoortgang',text});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);$('share').textContent='Tekst gekopieerd'}catch(e){location.href='mailto:?subject=Mijn%20wandelvoortgang&body='+encodeURIComponent(text)}};
 if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('tip').hidden=true;
 render();
-fetch('../hoofdstukken.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hoofdstukken)){CH=j.hoofdstukken.map(c=>({nr:+c.nr,titel:c.titel,url:c.url?`../hoofdstuk-${c.nr}/`:null}));render()}}).catch(()=>{});
+fetch('../hoofdstukken.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hoofdstukken)){CH=j.hoofdstukken.map(c=>({nr:+c.nr,titel:c.titel,w:+c.wandelingen||1,url:c.url?`../hoofdstuk-${c.nr}/`:null}));if(j.reserve!=null)RES=+j.reserve;render()}}).catch(()=>{});
 addEventListener('pageshow',render);
 </script>
 </body>

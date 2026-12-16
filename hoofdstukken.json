@@ -7,189 +7,229 @@
    "titel": "De brug, het castellum en de eerste muur",
    "waar": "Stokstraatkwartier, Onze Lieve Vrouwe, Helpoort",
    "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-1/",
-   "km": 3.7
+   "km": 3.7,
+   "wandelingen": 1
   },
   {
    "nr": 2,
    "titel": "Sint Servaas en het Vrijthof",
    "waar": "Wilhelminabrug, Vrijthof, Sint-Servaasbasiliek",
    "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-2/",
-   "km": 4.1
+   "km": 4.1,
+   "wandelingen": 1
   },
   {
    "nr": 3,
    "titel": "Markt, handel en ambacht",
-   "waar": "Markt, stadhuis, Boschstraat"
+   "waar": "Markt, stadhuis, Boschstraat",
+   "wandelingen": 1
   },
   {
    "nr": 4,
    "titel": "De muur van 1229",
-   "waar": "Jekerkwartier, Pater Vinktoren"
+   "waar": "Jekerkwartier, Pater Vinktoren",
+   "wandelingen": 1
   },
   {
    "nr": 5,
    "titel": "Kloosters en kerken",
-   "waar": "Kruisherenkerk, Dominicanen, Sint-Matthias"
+   "waar": "Kruisherenkerk, Dominicanen, Sint-Matthias",
+   "wandelingen": 2
   },
   {
    "nr": 6,
    "titel": "Wyck, de stad aan de overkant",
-   "waar": "Cörversplein, Wycker Grachtstraat, Akerstraat"
+   "waar": "Cörversplein, Wycker Grachtstraat, Akerstraat",
+   "wandelingen": 2
   },
   {
    "nr": 7,
    "titel": "Het Jekerdal",
-   "waar": "Jeker, Jekerdal"
+   "waar": "Jeker, Jekerdal",
+   "wandelingen": 2
   },
   {
    "nr": 8,
    "titel": "Vesting Maastricht",
-   "waar": "Hoge Fronten, Lindenkruis, Linie van Du Moulin, kazematten"
+   "waar": "Hoge Fronten, Lindenkruis, Linie van Du Moulin, kazematten",
+   "wandelingen": 3
   },
   {
    "nr": 9,
    "titel": "D'Artagnan en de belegeringen",
-   "waar": "Aldenhofpark, Waldeckpark, Tongerseplein"
+   "waar": "Aldenhofpark, Waldeckpark, Tongerseplein",
+   "wandelingen": 1
   },
   {
    "nr": 10,
    "titel": "Sint-Pietersberg en Fort Sint Pieter",
-   "waar": "Sint-Pietersberg, ENCI-groeve, Lichtenberg"
+   "waar": "Sint-Pietersberg, ENCI-groeve, Lichtenberg",
+   "wandelingen": 3
   },
   {
    "nr": 11,
    "titel": "Zuid-Willemsvaart en het Bassin",
-   "waar": "Bassin, Bossche Fronten"
+   "waar": "Bassin, Bossche Fronten",
+   "wandelingen": 1
   },
   {
    "nr": 12,
    "titel": "Regout en de Sphinx",
-   "waar": "Sphinxkwartier, Lumière, Timmerfabriek"
+   "waar": "Sphinxkwartier, Lumière, Timmerfabriek",
+   "wandelingen": 1
   },
   {
    "nr": 13,
    "titel": "Spoor en station",
-   "waar": "Station, Wyck-Oost, spoorzone"
+   "waar": "Station, Wyck-Oost, spoorzone",
+   "wandelingen": 1
   },
   {
    "nr": 14,
    "titel": "Kanalen en havens",
-   "waar": "Bosscherveld, Julianakanaal, Beatrixhaven"
+   "waar": "Bosscherveld, Julianakanaal, Beatrixhaven",
+   "wandelingen": 2
   },
   {
    "nr": 15,
    "titel": "Borgharen en de Grensmaas",
-   "waar": "Borgharen, Grensmaas"
+   "waar": "Borgharen, Grensmaas",
+   "wandelingen": 3
   },
   {
    "nr": 16,
    "titel": "Itteren",
-   "waar": "Itteren, Kasteel Hartelstein"
+   "waar": "Itteren, Kasteel Hartelstein",
+   "wandelingen": 2
   },
   {
    "nr": 17,
    "titel": "Amby en de Geusselt",
-   "waar": "Amby, Kasteel Geusselt"
+   "waar": "Amby, Kasteel Geusselt",
+   "wandelingen": 2
   },
   {
    "nr": 18,
    "titel": "Heer en Scharn",
-   "waar": "Heer, Scharn"
+   "waar": "Heer, Scharn",
+   "wandelingen": 2
   },
   {
    "nr": 19,
    "titel": "Heugem",
-   "waar": "Heugem, De Heeg"
+   "waar": "Heugem, De Heeg",
+   "wandelingen": 2
   },
   {
    "nr": 20,
    "titel": "Sint Pieter, dorp onder de berg",
-   "waar": "Sint Pieter, Kasteel Neercanne"
+   "waar": "Sint Pieter, Kasteel Neercanne",
+   "wandelingen": 2
   },
   {
    "nr": 21,
    "titel": "Wolder en Oud-Caberg",
-   "waar": "Wolder, Oud-Caberg"
+   "waar": "Wolder, Oud-Caberg",
+   "wandelingen": 2
   },
   {
    "nr": 22,
    "titel": "Villapark en de singels",
-   "waar": "Villapark, Statensingel"
+   "waar": "Villapark, Statensingel",
+   "wandelingen": 2
   },
   {
    "nr": 23,
    "titel": "Wittevrouwenveld",
-   "waar": "Wittevrouwenveld, Meerssenerweg"
+   "waar": "Wittevrouwenveld, Meerssenerweg",
+   "wandelingen": 2
   },
   {
    "nr": 24,
    "titel": "Mariaberg en Brusselsepoort",
-   "waar": "Mariaberg, Brusselsepoort"
+   "waar": "Mariaberg, Brusselsepoort",
+   "wandelingen": 2
   },
   {
    "nr": 25,
    "titel": "Malberg en Pottenberg",
-   "waar": "Malberg, Pottenberg"
+   "waar": "Malberg, Pottenberg",
+   "wandelingen": 2
   },
   {
    "nr": 26,
    "titel": "Daalhof en de Dousberg",
-   "waar": "Daalhof, Dousberg"
+   "waar": "Daalhof, Dousberg",
+   "wandelingen": 2
   },
   {
    "nr": 27,
    "titel": "Caberg en Belfort",
-   "waar": "Caberg, Belfort"
+   "waar": "Caberg, Belfort",
+   "wandelingen": 2
   },
   {
    "nr": 28,
    "titel": "Nazareth en Limmel",
-   "waar": "Nazareth, Limmel"
+   "waar": "Nazareth, Limmel",
+   "wandelingen": 2
   },
   {
    "nr": 29,
    "titel": "Wyckerpoort en Heugemerveld",
-   "waar": "Wyckerpoort, Heugemerveld"
+   "waar": "Wyckerpoort, Heugemerveld",
+   "wandelingen": 2
   },
   {
    "nr": 30,
    "titel": "Campagne en Biesland",
-   "waar": "Campagne, Biesland"
+   "waar": "Campagne, Biesland",
+   "wandelingen": 2
   },
   {
    "nr": 31,
    "titel": "Céramique",
-   "waar": "Céramique, Bonnefantenmuseum"
+   "waar": "Céramique, Bonnefantenmuseum",
+   "wandelingen": 2
   },
   {
    "nr": 32,
    "titel": "Randwyck",
-   "waar": "Universiteit, MECC, ziekenhuis"
+   "waar": "Universiteit, MECC, ziekenhuis",
+   "wandelingen": 2
   },
   {
    "nr": 33,
    "titel": "De Groene Loper",
-   "waar": "Groene Loper boven de A2-tunnel"
+   "waar": "Groene Loper boven de A2-tunnel",
+   "wandelingen": 2
   },
   {
    "nr": 34,
    "titel": "Belvédère",
-   "waar": "Frontenpark, Lanakerveld"
+   "waar": "Frontenpark, Lanakerveld",
+   "wandelingen": 2
   },
   {
    "nr": 35,
    "titel": "De Maasoevers",
-   "waar": "Langs de Maas van noord naar zuid"
+   "waar": "Langs de Maas van noord naar zuid",
+   "wandelingen": 2
   },
   {
    "nr": 36,
    "titel": "De groene rand",
-   "waar": "Parken en hoogtes rond de stad"
+   "waar": "Parken en hoogtes rond de stad",
+   "wandelingen": 3
   },
   {
    "nr": 37,
    "titel": "Slot: van Bunde naar het Vrijthof",
-   "waar": "Bunde, Limmel, binnenstad"
+   "waar": "Bunde, Limmel, binnenstad",
+   "wandelingen": 1
   }
- ]
+ ],
+ "reserve": 9,
+ "totaal_wandelingen": 78,
+ "uitleg": "37 hoofdstukken, sommige in 2 of 3 wandelingen, plus 9 reservewandelingen: samen 78. Sleutels in wm-gelopen: 'hoofdstuk.wandeling' (bijv. '5.2') en 'R.n' voor reserve."
 }
