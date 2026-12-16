@@ -21,6 +21,8 @@ a.ch:focus-visible{outline:3px solid var(--acc)}
 .t{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:22px;line-height:1.15}
 .m{font-size:14px;color:var(--mut)}
 .soon{opacity:.55;pointer-events:none}
+.done{font-size:13px;font-weight:600;color:#2f6b3a;margin-top:2px}@media (prefers-color-scheme:dark){.done{color:#8fd19e}}
+.prog{font-size:15px;margin:-10px 0 22px;color:var(--mut)}
 footer{font-size:13px;color:var(--mut);margin-top:28px}
 </style>
 </head>
@@ -30,10 +32,16 @@ footer{font-size:13px;color:var(--mut);margin-top:28px}
 <div class="eye">Wandelplan 2027</div>
 <h1>Biografie van Maastricht</h1>
 <p class="lead">Elke wandeling is een hoofdstuk uit het leven van de stad, van de Romeinse brug tot de nieuwste wijken. Open een hoofdstuk op je telefoon, tik op <i>Start de wandeling</i> en de gids vertelt onderweg het verhaal.</p>
-<a class="ch" href="hoofdstuk-1/"><div class="n">01</div><div><div class="t">De brug, het castellum en de eerste muur</div><div class="m">3,7 km · ± 2½ uur met stops · start en finish Station Maastricht</div></div></a>
-<a class="ch" href="hoofdstuk-2/"><div class="n">02</div><div><div class="t">Sint Servaas en het Vrijthof</div><div class="m">4,3 km · ± 2½ uur met stops · start en finish Station Maastricht</div></div></a>
+<p class="prog" id="prog" hidden></p>
+<a class="ch" href="hoofdstuk-1/" data-ch="1"><div class="n">01</div><div><div class="t">De brug, het castellum en de eerste muur</div><div class="m">3,7 km · ± 2½ uur met stops · start en finish Station Maastricht</div></div></a>
+<a class="ch" href="hoofdstuk-2/" data-ch="2"><div class="n">02</div><div><div class="t">Sint Servaas en het Vrijthof</div><div class="m">4,1 km · ± 2½ uur met stops · start en finish Station Maastricht</div></div></a>
 <a class="ch soon" href="#"><div class="n">03</div><div><div class="t">Markt, handel en ambacht</div><div class="m">binnenkort</div></div></a>
 <footer>Kaartgegevens © OpenStreetMap-bijdragers (ODbL). Routes en teksten gemaakt met Claude. Openingstijden kunnen veranderen; check ze vooraf.</footer>
 </main>
+<script>
+try{const g=JSON.parse(localStorage.getItem('wm-gelopen')||'{}');const n=Object.keys(g).length;
+ document.querySelectorAll('a.ch[data-ch]').forEach(a=>{const d=g[a.dataset.ch];if(d){const e=document.createElement('div');e.className='done';e.textContent='✓ Gelopen op '+new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});a.lastElementChild.appendChild(e)}});
+ if(n){const p=document.getElementById('prog');p.hidden=false;p.textContent=n+' van de 37 hoofdstukken gelopen op deze telefoon.'}}catch(e){}
+</script>
 </body>
 </html>

@@ -1,0 +1,195 @@
+{
+ "titel": "Biografie van Maastricht",
+ "bijgewerkt": "2026-12-16",
+ "hoofdstukken": [
+  {
+   "nr": 1,
+   "titel": "De brug, het castellum en de eerste muur",
+   "waar": "Stokstraatkwartier, Onze Lieve Vrouwe, Helpoort",
+   "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-1/",
+   "km": 3.7
+  },
+  {
+   "nr": 2,
+   "titel": "Sint Servaas en het Vrijthof",
+   "waar": "Wilhelminabrug, Vrijthof, Sint-Servaasbasiliek",
+   "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-2/",
+   "km": 4.1
+  },
+  {
+   "nr": 3,
+   "titel": "Markt, handel en ambacht",
+   "waar": "Markt, stadhuis, Boschstraat"
+  },
+  {
+   "nr": 4,
+   "titel": "De muur van 1229",
+   "waar": "Jekerkwartier, Pater Vinktoren"
+  },
+  {
+   "nr": 5,
+   "titel": "Kloosters en kerken",
+   "waar": "Kruisherenkerk, Dominicanen, Sint-Matthias"
+  },
+  {
+   "nr": 6,
+   "titel": "Wyck, de stad aan de overkant",
+   "waar": "Cörversplein, Wycker Grachtstraat, Akerstraat"
+  },
+  {
+   "nr": 7,
+   "titel": "Het Jekerdal",
+   "waar": "Jeker, Jekerdal"
+  },
+  {
+   "nr": 8,
+   "titel": "Vesting Maastricht",
+   "waar": "Hoge Fronten, Lindenkruis, Linie van Du Moulin, kazematten"
+  },
+  {
+   "nr": 9,
+   "titel": "D'Artagnan en de belegeringen",
+   "waar": "Aldenhofpark, Waldeckpark, Tongerseplein"
+  },
+  {
+   "nr": 10,
+   "titel": "Sint-Pietersberg en Fort Sint Pieter",
+   "waar": "Sint-Pietersberg, ENCI-groeve, Lichtenberg"
+  },
+  {
+   "nr": 11,
+   "titel": "Zuid-Willemsvaart en het Bassin",
+   "waar": "Bassin, Bossche Fronten"
+  },
+  {
+   "nr": 12,
+   "titel": "Regout en de Sphinx",
+   "waar": "Sphinxkwartier, Lumière, Timmerfabriek"
+  },
+  {
+   "nr": 13,
+   "titel": "Spoor en station",
+   "waar": "Station, Wyck-Oost, spoorzone"
+  },
+  {
+   "nr": 14,
+   "titel": "Kanalen en havens",
+   "waar": "Bosscherveld, Julianakanaal, Beatrixhaven"
+  },
+  {
+   "nr": 15,
+   "titel": "Borgharen en de Grensmaas",
+   "waar": "Borgharen, Grensmaas"
+  },
+  {
+   "nr": 16,
+   "titel": "Itteren",
+   "waar": "Itteren, Kasteel Hartelstein"
+  },
+  {
+   "nr": 17,
+   "titel": "Amby en de Geusselt",
+   "waar": "Amby, Kasteel Geusselt"
+  },
+  {
+   "nr": 18,
+   "titel": "Heer en Scharn",
+   "waar": "Heer, Scharn"
+  },
+  {
+   "nr": 19,
+   "titel": "Heugem",
+   "waar": "Heugem, De Heeg"
+  },
+  {
+   "nr": 20,
+   "titel": "Sint Pieter, dorp onder de berg",
+   "waar": "Sint Pieter, Kasteel Neercanne"
+  },
+  {
+   "nr": 21,
+   "titel": "Wolder en Oud-Caberg",
+   "waar": "Wolder, Oud-Caberg"
+  },
+  {
+   "nr": 22,
+   "titel": "Villapark en de singels",
+   "waar": "Villapark, Statensingel"
+  },
+  {
+   "nr": 23,
+   "titel": "Wittevrouwenveld",
+   "waar": "Wittevrouwenveld, Meerssenerweg"
+  },
+  {
+   "nr": 24,
+   "titel": "Mariaberg en Brusselsepoort",
+   "waar": "Mariaberg, Brusselsepoort"
+  },
+  {
+   "nr": 25,
+   "titel": "Malberg en Pottenberg",
+   "waar": "Malberg, Pottenberg"
+  },
+  {
+   "nr": 26,
+   "titel": "Daalhof en de Dousberg",
+   "waar": "Daalhof, Dousberg"
+  },
+  {
+   "nr": 27,
+   "titel": "Caberg en Belfort",
+   "waar": "Caberg, Belfort"
+  },
+  {
+   "nr": 28,
+   "titel": "Nazareth en Limmel",
+   "waar": "Nazareth, Limmel"
+  },
+  {
+   "nr": 29,
+   "titel": "Wyckerpoort en Heugemerveld",
+   "waar": "Wyckerpoort, Heugemerveld"
+  },
+  {
+   "nr": 30,
+   "titel": "Campagne en Biesland",
+   "waar": "Campagne, Biesland"
+  },
+  {
+   "nr": 31,
+   "titel": "Céramique",
+   "waar": "Céramique, Bonnefantenmuseum"
+  },
+  {
+   "nr": 32,
+   "titel": "Randwyck",
+   "waar": "Universiteit, MECC, ziekenhuis"
+  },
+  {
+   "nr": 33,
+   "titel": "De Groene Loper",
+   "waar": "Groene Loper boven de A2-tunnel"
+  },
+  {
+   "nr": 34,
+   "titel": "Belvédère",
+   "waar": "Frontenpark, Lanakerveld"
+  },
+  {
+   "nr": 35,
+   "titel": "De Maasoevers",
+   "waar": "Langs de Maas van noord naar zuid"
+  },
+  {
+   "nr": 36,
+   "titel": "De groene rand",
+   "waar": "Parken en hoogtes rond de stad"
+  },
+  {
+   "nr": 37,
+   "titel": "Slot: van Bunde naar het Vrijthof",
+   "waar": "Bunde, Limmel, binnenstad"
+  }
+ ]
+}

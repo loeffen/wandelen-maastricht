@@ -24,8 +24,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 header{padding:14px 16px 8px;max-width:760px;margin:0 auto}
 .eyebrow{font-size:13px;color:var(--mut)}
 header h1{font-size:clamp(26px,6vw,34px);margin-top:2px}
-.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.dots button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;padding:0}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;padding:0}
 .dots button.done{background:var(--m-done);border-color:var(--m-done);color:#fff}
 .dots button.cur{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
@@ -84,6 +84,36 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 120px}
     <p class="story" id="story"></p>
     <div class="go" id="go"><b id="goHead">Loop zo</b><span id="goText"></span></div>
   </article>
+<style>
+#finish{margin-top:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fcard h3{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:24px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.stats div{background:var(--m-bg);border-radius:12px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut)}
+#fNote{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fbtns button,.fbtns a{min-height:50px;border-radius:12px;font-weight:600;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+.fbtns .main{background:var(--acc);border-color:var(--acc);color:#fff;grid-column:1/-1}
+.fsmall{font-size:13px;color:var(--mut);margin:10px 0 0}
+.fsmall button{background:none;border:0;color:var(--acc);font-weight:600;padding:6px 0;font-size:13px}
+</style>
+<section id="finish" hidden>
+  <div class="fcard">
+    <h3>Jouw wandeling</h3>
+    <div class="stats"><div><b id="fKm">–</b><span>kilometer</span></div><div><b id="fTime">–</b><span>onderweg</span></div><div><b id="fStops">–</b><span>hoogtepunten</span></div></div>
+    <label for="fNote" class="fsmall" style="display:block;margin:0 0 6px">Wat bleef je bij? (blijft op je telefoon)</label>
+    <textarea id="fNote" placeholder="Bijvoorbeeld: met wie je liep, het weer, je mooiste moment"></textarea>
+    <div class="fbtns">
+      <button class="main" id="fShare" type="button">Deel je wandeling</button>
+      <a id="fMail" href="#">✉︎ Mail</a>
+      <button id="fCopy" type="button">Kopieer tekst</button>
+    </div>
+    <p class="fsmall" id="fMsg"></p>
+    <p class="fsmall"><a href="../" style="color:var(--acc);font-weight:600">Alle hoofdstukken</a> · <button id="fReset" type="button">Wandeling opnieuw beginnen</button></p>
+  </div>
+</section>
   <p class="note">Tik op <i>Start de wandeling</i> en sta je locatie toe. De gids volgt dan waar je bent, laat je blauwe stip zien en leest het verhaal vanzelf voor zodra je bij een hoogtepunt komt. Houd je scherm aan. Zonder locatie werkt hij ook: tik dan zelf op <i>Volgende</i>. Kaartgegevens © OpenStreetMap-bijdragers.</p>
   <p class="note"><a href="01-brug-castellum-eerste-muur.pdf">A4 om te printen (PDF)</a> · <a href="01-brug-castellum-eerste-muur.gpx">Route voor Komoot (GPX)</a> · <a href="../">Alle hoofdstukken</a></p>
 </main>
@@ -142,6 +172,7 @@ function render(){
  $('name').textContent=s.name; $('story').textContent=s.story;
  if(cur<N-1){$('go').hidden=false;$('goHead').textContent=`Loop zo naar ${cur+1===N-1?'het station':(cur+1)+' · '+S[cur+1].name} · ± ${D.legd[cur]} m`;$('goText').textContent=s.go;$('legInfo').textContent=`Op de kaart: de weg naar ${cur+1===N-1?'het station':'stop '+(cur+1)}`}
  else{$('go').hidden=true;$('legInfo').textContent='De hele route'}
+ if(typeof showFinish==='function')showFinish(cur===N-1); if(cur>0&&typeof markStart==='function')markStart();
  $('prev').disabled=cur===0; $('next').disabled=cur===N-1; $('next').textContent=cur===N-2?'Aankomst →':'Volgende →';
  $('dots').querySelectorAll('button').forEach((b,i)=>b.className=i===cur?'cur':i<cur?'done':'');
  view(); stopSpeak(); if(typeof me!=='undefined'&&me)onPos(null);
@@ -208,7 +239,7 @@ function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((
 function lineDist(p,a){let m=1e9;for(let i=1;i<a.length;i++)m=Math.min(m,segDist(p,a[i-1],a[i]));return m}
 function status(txt,warn){const s=$('status');s.hidden=!txt;s.textContent=txt||'';s.className='status'+(warn?' warn':'')}
 function onPos(pos){
- if(pos){me=toXY(pos.coords.latitude,pos.coords.longitude); acc=pos.coords.accuracy||0}
+ if(pos){const nm=toXY(pos.coords.latitude,pos.coords.longitude); acc=pos.coords.accuracy||0; if(acc<35&&cur<N-1){if(me){const st=Math.hypot(nm[0]-me[0],nm[1]-me[1]);if(st>8&&st<300){LS.set(K+'dist',String((+(LS.get(K+'dist')||0))+st));me=nm}}else me=nm} else if(!me)me=nm; if(acc>=35)me=nm}
  if(!me)return;
  gMe.style.display=''; dot.setAttribute('cx',me[0]);dot.setAttribute('cy',me[1]);accC.setAttribute('cx',me[0]);accC.setAttribute('cy',me[1]);accC.setAttribute('r',Math.min(acc,80));
  svg.appendChild(gMe);
@@ -222,7 +253,7 @@ function onPos(pos){
 }
 function onErr(e){if(e.code!==1&&me)return;status(e.code===1?'Locatie niet toegestaan. Zet locatie aan voor deze site in je instellingen, of tik zelf op Volgende.':'Locatie nog niet gevonden… even geduld.',e.code===1)}
 async function startGPS(){
- if(started)return; started=true; $('startgps').textContent='📍 Locatie staat aan'; $('startgps').disabled=true;
+ if(started)return; started=true; markStart(); $('startgps').textContent='📍 Locatie staat aan'; $('startgps').disabled=true;
  try{sayAll(['De wandeling begint.'],()=>{})}catch(e){}
  try{lock=await navigator.wakeLock.request('screen');document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&started){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}})}catch(e){}
  if(!('geolocation' in navigator)){status('Deze browser kan je locatie niet volgen. Tik zelf op Volgende.',true);return}
@@ -230,6 +261,33 @@ async function startGPS(){
  watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
 $('startgps').addEventListener('click',startGPS);
+
+// ---- einde van de wandeling: samenvatting, aantekening, delen
+const CH=1, TITLE='De brug, het castellum en de eerste muur', K='gids'+CH+'-';
+const kmPlan=(D.legd.reduce((a,b)=>a+b,0)/1000);
+function nowT(){return Date.now()}
+function markStart(){if(!LS.get(K+'t0'))LS.set(K+'t0',String(nowT()))}
+function fmtDur(ms){const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' u '+String(m%60).padStart(2,'0')}
+function summary(){
+ const t0=+LS.get(K+'t0')||0,t1=+LS.get(K+'t1')||0,gk=+(LS.get(K+'dist')||0)/1000;
+ const km=gk>0.5?gk:kmPlan;
+ return {km:km.toFixed(1).replace('.',','),dur:t0&&t1>t0?fmtDur(t1-t0):null,stops:N-2,date:new Date(t1||nowT()).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}}
+function shareText(){const m=summary(),note=($('fNote').value||'').trim();
+ return `Op ${m.date} liep ik hoofdstuk ${CH} van de Biografie van Maastricht: ${TITLE}. ${m.km} km${m.dur?', '+m.dur+' onderweg':''}, langs ${m.stops} hoogtepunten.`+(note?`\n\n${note}`:'')+`\n\nLoop hem zelf, met luistergids: ${location.origin+location.pathname}`}
+function showFinish(on){
+ $('finish').hidden=!on; $('startgps').hidden=on&&!started; if(!on)return;
+ if(!LS.get(K+'t1'))LS.set(K+'t1',String(nowT()));
+ try{const g=JSON.parse(LS.get('wm-gelopen')||'{}');if(!g[CH]){g[CH]=new Date().toISOString().slice(0,10);LS.set('wm-gelopen',JSON.stringify(g))}}catch(e){}
+ const m=summary();$('fKm').textContent=m.km;$('fTime').textContent=m.dur||'–';$('fStops').textContent=m.stops;
+ $('fNote').value=LS.get(K+'note')||'';
+ $('fMail').href='mailto:?subject='+encodeURIComponent('Wandeling: '+TITLE)+'&body='+encodeURIComponent(shareText());
+}
+$('fNote').addEventListener('input',e=>{LS.set(K+'note',e.target.value);$('fMail').href='mailto:?subject='+encodeURIComponent('Wandeling: '+TITLE)+'&body='+encodeURIComponent(shareText())});
+$('fShare').addEventListener('click',async()=>{const text=shareText();
+ if(navigator.share){try{await navigator.share({title:'Wandeling: '+TITLE,text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);$('fMsg').textContent='Tekst gekopieerd. Plak hem in een bericht of mail.'}catch(e){location.href=$('fMail').href}});
+$('fCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText());$('fMsg').textContent='Tekst gekopieerd.'}catch(e){$('fMsg').textContent='Kopiëren lukt hier niet; gebruik Delen of Mail.'}});
+$('fReset').addEventListener('click',()=>{['t0','t1','dist','note'].forEach(k=>{try{localStorage.removeItem(K+k)}catch(e){}});go(0)});
 
 render();
 if(window.claude&&claude.use)claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(({state})=>{if(state==='idle')setBtn(false)})}catch(e){}}}).catch(()=>{});
