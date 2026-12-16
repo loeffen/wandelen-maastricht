@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijn voortgang · Biografie van Maastricht</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wandelen">
+<meta name="theme-color" content="#8e2f1e">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#1b1916);--card:light-dark(#fffdf8,#25221e);--ink:light-dark(#2e2a25,#efe8dc);--mut:light-dark(#7a6e60,#a89c8c);--acc:#8e2f1e;--gold:#e0a458;--line:light-dark(#e2d8c6,#3a352e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif}
+.hero{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px}
+.hero .lab{font-size:15px;opacity:.8}
+.hero .num{font-size:48px;font-weight:600;line-height:1.1}
+.dots{display:grid;grid-template-columns:repeat(19,1fr);gap:5px;margin-top:14px;max-width:520px}
+.dots span{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22)}
+.dots span.on{background:#ffd8a8}.dots span.nx{box-shadow:0 0 0 2px #fff inset}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.next{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.next .lab{font-size:14px;color:var(--mut)}
+.next h2{font-family:"Crimson Text",Georgia,serif;font-size:26px;line-height:1.15;margin:2px 0 12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns a,.btns button{min-height:48px;border-radius:12px;font:inherit;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btns .main{background:var(--acc);border-color:var(--acc);color:#fff}
+h3{font-size:15px;color:var(--mut);font-weight:500;margin:18px 4px 6px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;margin-bottom:6px}
+.row button{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;font-size:20px;color:var(--acc);cursor:pointer}
+.row.done button{background:var(--acc);border-color:var(--acc);color:#fff}
+.row .n{width:26px;font-weight:600;color:var(--acc);text-align:right}
+.row .t{flex:1}.row .t a{color:inherit;text-decoration:none}.row .t small{display:block;color:var(--mut);font-size:13px}
+.row.done .t{color:var(--mut)}
+.row.off .t a{pointer-events:none}
+.tip{font-size:14px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:18px}
+footer{font-size:13px;color:var(--mut);margin-top:20px}footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="lab">Biografie van Maastricht · gelopen</div>
+  <div class="num" id="count">0 van 37</div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</div>
+<main>
+  <div class="next" id="next">
+    <div class="lab" id="nextLab">Volgende hoofdstuk</div>
+    <h2 id="nextTitle">…</h2>
+    <div class="btns"><a class="main" id="nextOpen" href="#">Open de gids</a><button id="nextDone" type="button">✓ Gelopen</button></div>
+  </div>
+  <div class="btns"><button id="share" type="button">Deel mijn voortgang</button><button id="undo" type="button">Ongedaan maken</button></div>
+  <h3>Alle hoofdstukken</h3>
+  <div id="list"></div>
+  <p class="tip" id="tip"><b>Op je beginscherm:</b> open deze pagina in Safari, tik op Deel <span aria-hidden="true">⎙</span> en kies <i>Zet op beginscherm</i>. Open daarna je wandelingen altijd via dat icoon, dan blijft je voortgang op één plek bewaard.</p>
+  <footer><a href="../">Overzicht van de wandelingen</a> · voortgang wordt alleen op deze telefoon bewaard.</footer>
+</main>
+<script>
+const KEY='wm-gelopen';
+const FALLBACK=["De brug, het castellum en de eerste muur","Sint Servaas en het Vrijthof","Markt, handel en ambacht","De muur van 1229","Kloosters en kerken","Wyck, de stad aan de overkant","Het Jekerdal","Vesting Maastricht","D'Artagnan en de belegeringen","Sint-Pietersberg en Fort Sint Pieter","Zuid-Willemsvaart en het Bassin","Regout en de Sphinx","Spoor en station","Kanalen en havens","Borgharen en de Grensmaas","Itteren","Amby en de Geusselt","Heer en Scharn","Heugem","Sint Pieter, dorp onder de berg","Wolder en Oud-Caberg","Villapark en de singels","Wittevrouwenveld","Mariaberg en Brusselsepoort","Malberg en Pottenberg","Daalhof en de Dousberg","Caberg en Belfort","Nazareth en Limmel","Wyckerpoort en Heugemerveld","Campagne en Biesland","Céramique","Randwyck","De Groene Loper","Belvédère","De Maasoevers","De groene rand","Slot: van Bunde naar het Vrijthof"];
+let CH=FALLBACK.map((t,i)=>({nr:i+1,titel:t,url:i<2?`../hoofdstuk-${i+1}/`:null}));
+const $=id=>document.getElementById(id);
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+const set=g=>{try{localStorage.setItem(KEY,JSON.stringify(g))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});
+let lastToggled=null;
+function toggle(n){const g=get();if(g[n]){lastToggled={n,was:g[n]};delete g[n]}else{lastToggled={n,was:null};g[n]=today()}set(g);render()}
+function render(){
+ const g=get(),T=CH.length,done=CH.filter(c=>g[c.nr]).length,nx=CH.find(c=>!g[c.nr]);
+ $('count').textContent=nx?`${done} van ${T}`:`Alle ${T}!`;
+ $('dots').innerHTML=CH.map(c=>`<span class="${g[c.nr]?'on':nx&&c.nr===nx.nr?'nx':''}"></span>`).join('');
+ if(nx){$('nextLab').textContent=`Volgende · hoofdstuk ${nx.nr}`;$('nextTitle').textContent=nx.titel;
+  $('nextOpen').href=nx.url||'../';$('nextOpen').textContent=nx.url?'Open de gids':'Gids volgt nog';$('nextDone').hidden=false;$('nextDone').onclick=()=>toggle(nx.nr)}
+ else{$('nextLab').textContent='Klaar';$('nextTitle').textContent='Je hebt heel Maastricht gelopen.';$('nextOpen').href='../';$('nextOpen').textContent='Overzicht';$('nextDone').hidden=true}
+ $('undo').disabled=!lastToggled;$('undo').style.opacity=lastToggled?1:.4;
+ $('list').innerHTML='';
+ CH.forEach(c=>{const on=!!g[c.nr],r=document.createElement('div');r.className='row'+(on?' done':'')+(c.url?'':' off');
+  r.innerHTML=`<button type="button" aria-label="${on?'Gelopen':'Niet gelopen'}: hoofdstuk ${c.nr}">${on?'✓':''}</button><span class="n">${c.nr}</span><span class="t"><a></a><small></small></span>`;
+  r.querySelector('a').textContent=c.titel;r.querySelector('a').href=c.url||'#';
+  r.querySelector('small').textContent=on?'Gelopen op '+fmt(g[c.nr]):c.url?'Gids online':'Nog in de maak';
+  r.querySelector('button').onclick=()=>toggle(c.nr);$('list').appendChild(r)});
+}
+$('undo').onclick=()=>{if(!lastToggled)return;const g=get();if(lastToggled.was)g[lastToggled.n]=lastToggled.was;else delete g[lastToggled.n];set(g);lastToggled=null;render()};
+$('share').onclick=async()=>{const g=get(),done=CH.filter(c=>g[c.nr]);const text=`Biografie van Maastricht: ${done.length} van ${CH.length} hoofdstukken gelopen.`+(done.length?`\nLaatst: ${done[done.length-1].titel}.`:'')+`\n${location.origin}/wandelen-maastricht/`;
+ if(navigator.share){try{await navigator.share({title:'Mijn wandelvoortgang',text});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);$('share').textContent='Tekst gekopieerd'}catch(e){location.href='mailto:?subject=Mijn%20wandelvoortgang&body='+encodeURIComponent(text)}};
+if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('tip').hidden=true;
+render();
+fetch('../hoofdstukken.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hoofdstukken)){CH=j.hoofdstukken.map(c=>({nr:+c.nr,titel:c.titel,url:c.url?`../hoofdstuk-${c.nr}/`:null}));render()}}).catch(()=>{});
+addEventListener('pageshow',render);
+</script>
+</body>
+</html>
