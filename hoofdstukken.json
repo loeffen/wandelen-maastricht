@@ -239,7 +239,7 @@
    "wandelingen": 1
   }
  ],
- "reserve": 10,
- "totaal_wandelingen": 78,
- "uitleg": "37 hoofdstukken, sommige in 2 of 3 wandelingen, plus 10 reservewandelingen: samen 78. Sleutels in wm-gelopen: 'hoofdstuk.wandeling' (bijv. '5.2') en 'R.n' voor reserve."
+ "reserve": 0,
+ "totaal_wandelingen": 68,
+ "uitleg": "37 hoofdstukken, sommige in 2 of 3 wandelingen: samen 68. Geen reservewandelingen meer (18-12-2026). Sleutels in wm-gelopen: 'hoofdstuk.wandeling' (bijv. '5.2')."
 }
