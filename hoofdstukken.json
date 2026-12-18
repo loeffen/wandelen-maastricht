@@ -198,48 +198,42 @@
   },
   {
    "nr": 31,
-   "titel": "Céramique",
-   "waar": "Céramique, Bonnefantenmuseum",
+   "titel": "Céramique en Randwyck",
+   "waar": "Céramique-architectuur, universiteit, MECC, ziekenhuis",
    "wandelingen": 2
   },
   {
    "nr": 32,
-   "titel": "Randwyck",
-   "waar": "Universiteit, MECC, ziekenhuis",
-   "wandelingen": 2
-  },
-  {
-   "nr": 33,
    "titel": "De Groene Loper",
    "waar": "Groene Loper boven de A2-tunnel",
    "wandelingen": 2
   },
   {
-   "nr": 34,
+   "nr": 33,
    "titel": "Belvédère",
    "waar": "Frontenpark, Lanakerveld",
    "wandelingen": 2
   },
   {
-   "nr": 35,
+   "nr": 34,
    "titel": "De Maasoevers",
    "waar": "Langs de Maas van noord naar zuid",
    "wandelingen": 2
   },
   {
-   "nr": 36,
+   "nr": 35,
    "titel": "De groene rand",
    "waar": "Parken en hoogtes rond de stad",
    "wandelingen": 3
   },
   {
-   "nr": 37,
+   "nr": 36,
    "titel": "Slot: van Bunde naar het Vrijthof",
    "waar": "Bunde, Limmel, binnenstad",
    "wandelingen": 1
   }
  ],
  "reserve": 0,
- "totaal_wandelingen": 68,
- "uitleg": "37 hoofdstukken, sommige in 2 of 3 wandelingen: samen 68. Geen reservewandelingen meer (18-12-2026). Sleutels in wm-gelopen: 'hoofdstuk.wandeling' (bijv. '5.2')."
+ "totaal_wandelingen": 66,
+ "uitleg": "36 hoofdstukken, sommige in 2 of 3 wandelingen: samen 66. Céramique en Randwyck samengevoegd (18-12-2026). Sleutels in wm-gelopen: 'hoofdstuk.wandeling' (bijv. '5.2')."
 }
