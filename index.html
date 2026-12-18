@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18a">
+<meta name="build" content="2026-12-18b">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -45,13 +45,15 @@ footer{font-size:13px;color:var(--mut);margin-top:28px}
 <a class="ch" href="hoofdstuk-2/" data-ch="2"><div class="n">02</div><div><div class="t">Sint Servaas en het Vrijthof</div><div class="m">4,1 km · ± 2½ uur met stops · start en finish Station Maastricht</div></div></a>
 <a class="ch" href="hoofdstuk-3/" data-ch="3"><div class="n">03</div><div><div class="t">Markt, handel en ambacht</div><div class="m">5,0 km · ± 2¾ uur met stops · start en finish Station Maastricht</div></div></a>
 <a class="ch" href="hoofdstuk-4/" data-ch="4"><div class="n">04</div><div><div class="t">De muur van 1229</div><div class="m">6,2 km · ± 3 uur met stops · start en finish Station Maastricht</div></div></a>
-<a class="ch soon" href="#"><div class="n">05</div><div><div class="t">Kloosters en kerken</div><div class="m">binnenkort</div></div></a>
+<a class="ch" href="hoofdstuk-5/" data-ch="5"><div class="n">05</div><div><div class="t">Kloosters en kerken · 1 In de stad</div><div class="m">5,3 km · ± 2¾ uur met stops · start en finish Station Maastricht</div></div></a>
+<a class="ch" href="hoofdstuk-5/wandeling-2/" data-ch="5" data-w="2"><div class="n">05</div><div><div class="t">Kloosters en kerken · 2 Naar Sint-Pieter</div><div class="m">8,6 km · ± 3½ uur met stops · start en finish Station Maastricht</div></div></a>
+<a class="ch soon" href="#"><div class="n">06</div><div><div class="t">Wyck, de stad aan de overkant</div><div class="m">binnenkort</div></div></a>
 <footer>Kaartgegevens © OpenStreetMap-bijdragers (ODbL). Routes en teksten gemaakt met Claude. Openingstijden kunnen veranderen; check ze vooraf.</footer>
 </main>
 <script>
 function wmSync(base,done){fetch(base+'gelopen.json?n='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.gelopen)return;var g={},s=[];try{g=JSON.parse(localStorage.getItem('wm-gelopen')||'{}');s=JSON.parse(localStorage.getItem('wm-sync')||'[]')}catch(e){}var ch=false;for(var k in j.gelopen){if(s.indexOf(k)<0){if(!g[k])g[k]=j.gelopen[k];s.push(k);ch=true}}if(ch){localStorage.setItem('wm-gelopen',JSON.stringify(g));localStorage.setItem('wm-sync',JSON.stringify(s));done&&done()}}).catch(function(){})}
 function wmShow(){document.querySelectorAll('a.ch .done').forEach(function(e){e.remove()});try{const g=JSON.parse(localStorage.getItem('wm-gelopen')||'{}');for(const k of Object.keys(g))if(/^\d+$/.test(k)){g[k+'.1']=g[k+'.1']||g[k];delete g[k]}localStorage.setItem('wm-gelopen',JSON.stringify(g));const n=Object.keys(g).length;
- document.querySelectorAll('a.ch[data-ch]').forEach(a=>{const d=g[a.dataset.ch+'.1'];if(d){const e=document.createElement('div');e.className='done';e.textContent='✓ Gelopen op '+new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});a.lastElementChild.appendChild(e)}});
+ document.querySelectorAll('a.ch[data-ch]').forEach(a=>{const d=g[a.dataset.ch+'.'+(a.dataset.w||1)];if(d){const e=document.createElement('div');e.className='done';e.textContent='✓ Gelopen op '+new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});a.lastElementChild.appendChild(e)}});
  if(n){const p=document.getElementById('prog');p.hidden=false;p.textContent=n+' van de 78 wandelingen gelopen op deze telefoon (37 hoofdstukken, sommige in 2 of 3 wandelingen, plus 9 reserve).'}}catch(e){}}
 wmShow();wmSync('',wmShow);
 </script>
