@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mijn voortgang · Biografie van Maastricht</title>
-<meta name="build" content="2026-12-17b">
+<meta name="build" content="2026-12-18a">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -72,7 +72,7 @@ function wmSync(base,done){fetch(base+'gelopen.json?n='+Date.now(),{cache:'no-st
 const KEY='wm-gelopen';
 const W=[1,1,1,1,2,2,2,3,1,3,1,1,1,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,1];
 const FALLBACK=["De brug, het castellum en de eerste muur","Sint Servaas en het Vrijthof","Markt, handel en ambacht","De muur van 1229","Kloosters en kerken","Wyck, de stad aan de overkant","Het Jekerdal","Vesting Maastricht","D'Artagnan en de belegeringen","Sint-Pietersberg en Fort Sint Pieter","Zuid-Willemsvaart en het Bassin","Regout en de Sphinx","Spoor en station","Kanalen en havens","Borgharen en de Grensmaas","Itteren","Amby en de Geusselt","Heer en Scharn","Heugem","Sint Pieter, dorp onder de berg","Wolder en Oud-Caberg","Villapark en de singels","Wittevrouwenveld","Mariaberg en Brusselsepoort","Malberg en Pottenberg","Daalhof en de Dousberg","Caberg en Belfort","Nazareth en Limmel","Wyckerpoort en Heugemerveld","Campagne en Biesland","Céramique","Randwyck","De Groene Loper","Belvédère","De Maasoevers","De groene rand","Slot: van Bunde naar het Vrijthof"];
-let CH=FALLBACK.map((t,i)=>({nr:i+1,titel:t,w:W[i],url:i<3?`../hoofdstuk-${i+1}/`:null})),RES=9;
+let CH=FALLBACK.map((t,i)=>({nr:i+1,titel:t,w:W[i],url:i<4?`../hoofdstuk-${i+1}/`:null})),RES=9;
 const walks=()=>CH.flatMap(c=>Array.from({length:c.w},(_,k)=>({id:c.nr+'.'+(k+1),c,k:k+1})));
 const TOTAL=()=>walks().length+RES;
 const $=id=>document.getElementById(id);
