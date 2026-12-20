@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-18e">
+<meta name="build" content="2026-12-20a">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -199,18 +199,23 @@ const NOVELTY=/^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|alber
 function vScore(v){const n=v.name+' '+(v.voiceURI||'');let s=/^nl[-_]nl/i.test(v.lang)?10:6;
  if(/premium/i.test(n))s+=60;if(/enhanced|verbeterd|neural|natural|online/i.test(n))s+=45;if(/siri/i.test(n))s+=40;if(/google/i.test(n))s+=30;if(/microsoft/i.test(n))s+=20;
  if(NOVELTY.test(v.name))s-=100;return s}
+// Leons eigen stem: vooraf ingesproken mp3 per stop (audio/stop-NN.mp3); anders de toestelstem
+const aud=new Audio();aud.preload='none';let audT=0;
+function useLeon(){return (LS.get('gids-stem')||'__leon')==='__leon'}
+async function playLeon(i,secs){try{clearTimeout(audT);aud.pause();aud.src='audio/stop-'+String(i).padStart(2,'0')+'.mp3';aud.playbackRate=Math.max(0.7,Math.min(1.3,rate/0.95));aud.onended=()=>setBtn(false);await aud.play();if(secs)audT=setTimeout(()=>aud.pause(),secs*1000);return true}catch(e){return false}}
 let voices=[],voice=null,rate=+(LS.get('gids-tempo')||0.95);
 function loadVoices(){let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
  voices=all.filter(v=>/^nl/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
  const saved=LS.get('gids-stem');voice=voices.find(v=>v.voiceURI===saved)||voices[0]||null;
  const sel=$('vSel');sel.textContent='';
- if(!voices.length){const o=document.createElement('option');o.textContent='Standaardstem';sel.appendChild(o);return}
- voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/\s*\((?:Nederlands|Dutch).*$/i,'')+(/be/i.test(v.lang)?' · Vlaams':'')+(NOVELTY.test(v.name)?' · grappig':'');if(v===voice)o.selected=true;sel.appendChild(o)})}
+ {const o=document.createElement('option');o.value='__leon';o.textContent='Leon (eigen stem)';o.selected=useLeon();sel.appendChild(o)}
+ if(!voices.length){const o=document.createElement('option');o.value='';o.textContent='Standaardstem';sel.appendChild(o);return}
+ voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/\s*\((?:Nederlands|Dutch).*$/i,'')+(/be/i.test(v.lang)?' · Vlaams':'')+(NOVELTY.test(v.name)?' · grappig':'');if(v===voice&&!useLeon())o.selected=true;sel.appendChild(o)})}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 $('vRate').value=String(rate);
-$('vSel').addEventListener('change',e=>{voice=voices.find(v=>v.voiceURI===e.target.value)||voice;LS.set('gids-stem',voice?voice.voiceURI:'')});
+$('vSel').addEventListener('change',e=>{if(e.target.value==='__leon'){LS.set('gids-stem','__leon');return}voice=voices.find(v=>v.voiceURI===e.target.value)||voice;LS.set('gids-stem',voice?voice.voiceURI:'')});
 $('vRate').addEventListener('change',e=>{rate=+e.target.value;LS.set('gids-tempo',rate)});
-$('vTry').addEventListener('click',()=>sayAll(['Welkom in Maastricht. Over ongeveer driehonderd meter sla je linksaf, naar de Sint-Servaasbasiliek.'],()=>{}));
+$('vTry').addEventListener('click',()=>useLeon()?playLeon(0,6):sayAll(['Welkom in Maastricht. Over ongeveer driehonderd meter sla je linksaf, naar de Sint-Servaasbasiliek.'],()=>{}));
 const ORD=['','eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
 function forSpeech(t){return t
  .replace(/\s*\((?:\d+|stop \d+)\)/g,'')
@@ -227,10 +232,11 @@ function sayAll(parts,done){try{speechSynthesis.cancel()}catch(e){}
   if(i===list.length-1)u.onend=u.onerror=done;speechSynthesis.speak(u)})}
 // voorlezen: Claude-stem als die er is, anders de stem van het toestel
 function setBtn(on){speaking=on;$('listen').classList.toggle('on',on);$('lIcon').textContent=on?'■':'▶';$('lText').textContent=on?'Stoppen':'Voorlezen'}
-function stopSpeak(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn(false)}
+function stopSpeak(){try{aud.pause();clearTimeout(audT)}catch(e){}try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn(false)}
 async function speak(){
  if(speaking){stopSpeak();return}
  setBtn(true);
+ if(useLeon()&&await playLeon(cur))return;
  if(tts){try{await tts.speak([{text:S[cur].story,language:'nl'},...(cur<N-1?[{text:'Daarna. '+S[cur].go,language:'nl'}]:[])]);setBtn(false);return}catch(e){if(e&&e.code==='viewer_stopped'){setBtn(false);return}}}
  try{const s=S[cur];sayAll([s.story,...(cur<N-1?['Daarna.',s.go]:[])],()=>setBtn(false))}catch(e){setBtn(false);$('lText').textContent='Voorlezen lukt hier niet'}
 }
