@@ -1,9 +1,9 @@
 {
  "uitleg": "Album van Mijn wandeljaar: per wandeling een tekst en max 4 foto's (zonder GPS in het bestand).",
- "versie": 1,
+ "versie": 2,
  "wandelingen": {
   "1.1": {
-   "tekst": "Vanaf het station over de Sint Servaasbrug naar de plek waar de Romeinen de Maas overstaken, en dan door het Stokstraatkwartier en over het Onze Lieve Vrouweplein naar de Helpoort. Een eerste kennismaking met de oudste kern van de stad.",
+   "tekst": "Vanaf het station over de Sint Servaasbrug, de plek waar de Romeinen de Maas overstaken, en dan door het Stokstraatkwartier en over het Onze Lieve Vrouweplein naar de Helpoort.",
    "fotos": [
     {
      "src": "hoofdstuk-1/fotos/1.jpg",
@@ -40,7 +40,7 @@
      "klein": "hoofdstuk-1/fotos/4-klein.jpg",
      "w": 1200,
      "h": 1600,
-     "bij": "Een stenen beeldje in een smal steegje.",
+     "bij": "Een stenen ridderbeeld bij de ingang van de Ridderstraat.",
      "tijd": "2026-12-15T12:02",
      "lat": 50.84617,
      "lon": 5.69358
