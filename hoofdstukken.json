@@ -1,6 +1,6 @@
 {
  "titel": "Biografie van Maastricht",
- "bijgewerkt": "2026-12-18",
+ "bijgewerkt": "2026-12-21",
  "hoofdstukken": [
   {
    "nr": 1,
@@ -42,7 +42,11 @@
    "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-5/",
    "km": 5.3,
    "url2": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-5/wandeling-2/",
-   "km2": 8.6
+   "km2": 8.6,
+   "namen": [
+    "In de stad",
+    "Naar Sint-Pieter"
+   ]
   },
   {
    "nr": 6,
