@@ -4,7 +4,7 @@
    Audio, foto's, kaarttegels en bibliotheken: eerst de bewaarde versie; ververs() haalt gewijzigde bestanden op.
    Laat de naam van C staan: een andere naam wist ook alle bewaarde gidsen. */
 const C='wm-app-1',BASE='/wandelen-maastricht/';
-const SHELL=['','manifest.webmanifest','icon-180.png','lib/leaflet/leaflet.js','lib/leaflet/leaflet.css','app/gids.js','hoofdstukken.json','gelopen.json','album.json','routes.json'].map(p=>BASE+p);
+const SHELL=['','manifest.webmanifest','icon-180.png','lib/leaflet/leaflet.js','lib/leaflet/leaflet.css','app/gids-programma.js','app/gids.css','hoofdstukken.json','gelopen.json','album.json','routes.json'].map(p=>BASE+p);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});
 const key=u=>{const x=new URL(u);x.search='';x.hash='';return x.href};

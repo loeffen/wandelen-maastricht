@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biografie van Maastricht · wandelingen</title>
 <meta name="description" content="Wandelingen door Maastricht die samen de biografie van de stad vertellen: per hoofdstuk een route, een luistergids, een A4 en een GPX. Met agenda, album en kaart.">
-<meta name="build" content="2026-12-21b">
+<meta name="build" content="2026-12-21c">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
@@ -206,7 +206,7 @@ details.deel[open]>summary::after{transform:rotate(90deg)}
 .cdots{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}
 .cdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.cdots i.on{background:var(--acc2)}
 .det .mini{height:190px;border-radius:14px;border:1px solid var(--line);margin-top:10px;overflow:hidden}
-.det .tx{font-family:"Crimson Text",Georgia,serif;font-size:20px;line-height:1.45;margin:14px 2px 6px}
+.det .tx{white-space:pre-line;font-family:"Crimson Text",Georgia,serif;font-size:20px;line-height:1.45;margin:14px 2px 6px}
 .det .meta{color:var(--mut);font-size:14px;margin:0 2px 10px}
 .det .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .det .acts .main{grid-column:1/-1}
@@ -411,7 +411,7 @@ async function push(retry){
  return 'ok';
 }
 function syncBar(){
- const n=pending();$('sync').hidden=!n;
+ const n=pending()+(token()&&!tqFout?0:Object.keys(getTQ()).length);$('sync').hidden=!n;
  $('syncMsg').textContent=n===1?'1 wijziging staat alleen op dit toestel.':n+' wijzigingen staan alleen op dit toestel.';
  const b=rd(BKEY,null);$('syncInfo').textContent=b&&b.v?`Gedeelde lijst: versie ${b.v}.`:'';
 }
@@ -419,7 +419,7 @@ let keyBad=false;
 $('syncBtn').onclick=async()=>{
  if(!token()||keyBad){keyBad=false;openKey();return}
  const b=$('syncBtn');b.disabled=true;b.textContent='Bezig…';
- try{const r=await push();render();$('syncMsg').textContent=r==='ok'?'✓ Bijgewerkt. Je andere apparaten zien het na herladen.':'Alles was al bijgewerkt.';$('sync').hidden=false;setTimeout(syncBar,3500)}
+ try{const r=await push(),nt=Object.keys(getTQ()).length;await flushTekst();if(tqFout)throw tqFout;render();$('syncMsg').textContent=r==='ok'||nt?'✓ Bijgewerkt. Je andere apparaten zien het na herladen.':'Alles was al bijgewerkt.';$('sync').hidden=false;setTimeout(syncBar,3500)}
  catch(e){$('syncMsg').textContent=e.status===401||e.status===403||e.status===404?'De sleutel werkt niet (meer). Tik op Bijwerken om een nieuwe te plakken.':'Bijwerken lukte niet. Heb je internet? Probeer het zo nog eens.';keyBad=e.status===401||e.status===403||e.status===404}
  finally{b.disabled=false;b.textContent='Bijwerken'}
 };
@@ -537,11 +537,25 @@ const hasL=()=>typeof L!=='undefined';
 const TILE='https://tile.openstreetmap.org/{z}/{x}/{y}.png',ATTR='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 function mkMap(el,opt){const m=L.map(el,Object.assign({zoomControl:true,attributionControl:true},opt||{}));L.tileLayer(TILE,{maxZoom:19,attribution:ATTR}).addTo(m);return m}
 const pinIcon=n=>L.divIcon({className:'',html:`<span class="pin">${n}</span>`,iconSize:[24,24],iconAnchor:[12,12]});
+/* tekst uit het eindscherm van een gids (wachtrij wm-album-tekst): meteen tonen, en opslaan zodra er een sleutel en internet is */
+const TQKEY='wm-album-tekst',getTQ=()=>rd(TQKEY,{});let tqBezig=false,tqFout=null;
+/* staat er intussen een andere tekst in het album dan waar je op verder schreef, dan blijven beide staan */
+const mengTekst=(nu,q)=>{nu=nu||'';const t=q.tekst.trim();return !nu||nu===q.basis||t.includes(nu)?t:t&&!nu.includes(t)?nu+'\n\n'+t:nu};
+function overlayTekst(){const q=getTQ();if(!ALBUM)return;ALBUM.wandelingen=ALBUM.wandelingen||{};
+ for(const k in q){const e=ALBUM.wandelingen[k]=ALBUM.wandelingen[k]||{tekst:'',fotos:[]};e.tekst=mengTekst(e.tekst,q[k])}}
+async function flushTekst(){
+ if(tqBezig||!token())return;const q=getTQ(),ks=Object.keys(q);if(!ks.length){tqFout=null;return}
+ tqBezig=true;tqFout=null;
+ try{for(const k of ks){await commitAlbum(k,en=>{en.tekst=mengTekst(en.tekst,q[k])},[],[],`Album ${k}: tekst uit de gids, vanaf ${devName()}`);
+   const nu=getTQ();if(nu[k]&&nu[k].tekst===q[k].tekst)delete nu[k];else if(nu[k])nu[k].basis=ALBUM.wandelingen[k].tekst;wr(TQKEY,nu)}}
+ catch(e){tqFout=e}finally{tqBezig=false;syncBar()}
+}
 async function loadAlbumData(){
  const loc=rd('wm-album',null);let rem=null;
  try{if(token()){const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album.json?ref=${BRANCH}&n=${Date.now()}`,{cache:'no-store',headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'}});if(r.ok){const j=await r.json();rem=JSON.parse(b64d(j.content))}}}catch(e){}
  if(!rem)try{const r=await fetch('album.json?n='+Date.now(),{cache:'no-store'});if(r.ok)rem=await r.json()}catch(e){}
  ALBUM=loc&&(!rem||(+loc.versie||0)>(+rem.versie||0))?loc:(rem||{wandelingen:{}});
+ overlayTekst();flushTekst();
 }
 async function loadRoutes(){if(ROUTES)return;try{const r=await fetch('routes.json',{cache:'no-cache'});ROUTES=r.ok?(await r.json()).routes:{}}catch(e){ROUTES={}}}
 /* groot bekijken, met vegen */
@@ -629,10 +643,11 @@ function editDetail(k){
   const msg=ed.querySelector('.err'),b=ev.currentTarget;b.disabled=true;b.textContent='Bezig…';msg.hidden=true;
   ed.querySelectorAll('.efo').forEach(el=>{e.fotos[+el.dataset.i].bij=el.querySelector('input').value.trim()});
   const tekst=ed.querySelector('textarea').value.trim(),weg=e.fotos.filter(f=>f.weg);
+  const wacht=getTQ(),bewaar=wacht[k];delete wacht[k];wr(TQKEY,wacht); /* deze tekst vervangt wat nog in de wachtrij stond */
   try{await commitAlbum(k,en=>{en.tekst=tekst;const by=Object.fromEntries(e.fotos.map(f=>[f.src,f]));
      en.fotos=en.fotos.filter(f=>!(by[f.src]&&by[f.src].weg)).map(f=>{const n=by[f.src];if(n){f.bij=n.bij;if(n.lat!=null){f.lat=n.lat;f.lon=n.lon}}return f})},
     [],weg.flatMap(f=>[f.src,f.klein].filter(Boolean)),`Album ${k} aangepast vanaf ${devName()}`);renderDetail(k)}
-  catch(err){msg.hidden=false;msg.textContent=errTxt(err);b.disabled=false;b.textContent='Opslaan'}};
+  catch(err){if(bewaar)wr(TQKEY,Object.assign(getTQ(),{[k]:bewaar}));msg.hidden=false;msg.textContent=errTxt(err);b.disabled=false;b.textContent='Opslaan'}};
 }
 const devName=()=>/iPhone/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)?'iPad':/Mac/.test(navigator.userAgent)?'Mac':'een apparaat';
 const errTxt=err=>err.status===401||err.status===403||err.status===404?'De sleutel werkt niet (meer). Kijk onderaan bij GitHub-sleutel.':'Opslaan lukte niet. Heb je internet? Probeer het nog eens.';
@@ -653,7 +668,7 @@ async function commitAlbum(k,mut,add,del,msg,retry){
  const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
  try{await gh(`/git/refs/heads/${BRANCH}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})})}
  catch(err){if(err.status===422&&retry<2)return commitAlbum(k,mut,add,del,msg,retry+1);throw err}
- ALBUM=a;wr('wm-album',a);
+ ALBUM=a;wr('wm-album',a);overlayTekst();
 }
 
 /* ---------- foto's toevoegen vanaf het toestel ---------- */
