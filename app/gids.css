@@ -1,0 +1,70 @@
+/* Opmaak van alle wandelgidsen. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#1b1916);--card:light-dark(#fffdf8,#25221e);--ink:light-dark(#2e2a25,#efe8dc);--mut:light-dark(#7a6e60,#a89c8c);--acc:#b5452e;--line:light-dark(#e2d8c6,#3a352e);--slate:#2f4b5a;
+--m-bg:light-dark(#f3ecdf,#22201c);--m-st:light-dark(#ffffff,#3b372f);--m-cas:light-dark(#d9cfbf,#2c2924);--m-ft:light-dark(#c9bca8,#4a443a);--m-w:light-dark(#b9d3dc,#2c4752);--m-g:light-dark(#d7e3c1,#2e3a27);--m-wall:light-dark(#6b4f3a,#b08a6a);--m-done:light-dark(#d9a596,#7a4436)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Crimson Text",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:14px 16px 8px;max-width:760px;margin:0 auto}
+.eyebrow{font-size:13px;color:var(--mut)}
+header h1{font-size:clamp(26px,6vw,34px);margin-top:2px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.dots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600;padding:0}
+.dots button.done{background:var(--m-done);border-color:var(--m-done);color:#fff}
+.dots button.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+.mapwrap{max-width:760px;margin:0 auto;padding:0 12px}
+#map{display:block;width:100%;height:42vh;min-height:240px;max-height:460px;background:var(--m-bg);border-radius:14px;border:1px solid var(--line);touch-action:manipulation}
+.maptools{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);padding:6px 4px 0}
+.maptools button{background:none;border:0;color:var(--acc);font-weight:600;padding:8px 4px;min-height:44px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 120px}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px}
+.stophead{display:flex;gap:12px;align-items:center}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:#1e1b18;color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px}
+.num.s{background:var(--slate)}
+.stop h2{font-size:clamp(24px,5.5vw,30px)}
+.listen{display:flex;align-items:center;gap:10px;margin:16px 0 6px;width:100%;justify-content:center;min-height:52px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.listen.on{background:var(--slate)}
+.voice{margin:4px 0 10px;font-size:14px;color:var(--mut)}
+.voice summary{cursor:pointer;padding:6px 0}
+.voice .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.voice select,.voice button{font:inherit;font-size:15px;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.voice select#vSel{flex:1 1 220px}
+.voice p{margin:6px 0 0;font-size:13px}
+
+.story{font-family:"Crimson Text",Georgia,serif;font-size:20px;line-height:1.5;margin:12px 0 0}
+.go{margin-top:16px;border-left:4px solid var(--acc);background:var(--m-bg);border-radius:0 12px 12px 0;padding:12px 14px}
+.go b{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-bottom:2px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}.note a{color:var(--acc);font-weight:600}
+.startgps{display:block;width:100%;min-height:52px;margin:14px 0 0;border-radius:12px;border:2px solid var(--slate);background:transparent;color:var(--slate);font-weight:600;font-size:16px}
+:root{--slate2:light-dark(#2f4b5a,#9cc3d6)}.startgps{border-color:var(--slate2);color:var(--slate2)}
+.status{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--m-bg);font-size:15px;font-weight:500}
+.status.warn{background:#b5452e;color:#fff}
+#finish{margin-top:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fcard h3{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:24px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.stats div{background:var(--m-bg);border-radius:12px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mut)}
+#fNote{width:100%;min-height:84px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fbtns button,.fbtns a{min-height:50px;border-radius:12px;font-weight:600;font-size:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+.fbtns .main{background:var(--acc);border-color:var(--acc);color:#fff;grid-column:1/-1}
+.fsmall{font-size:13px;color:var(--mut);margin:10px 0 0}
+.fsmall button{background:none;border:0;color:var(--acc);font-weight:600;padding:6px 0;font-size:13px}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+nav.bar div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:10px}
+nav.bar button{min-height:56px;border-radius:12px;font-weight:600;font-size:17px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+nav.bar #next{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.bar button:disabled{opacity:.4}
+/* balk naar de app */
+nav.bar div.apptabs{max-width:760px;margin:8px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.apptabs a{display:flex;flex-direction:column;align-items:center;gap:1px;font:500 11.5px/1.2 "Fira Sans",system-ui,sans-serif;color:var(--mut);text-decoration:none;padding:4px 0 0;min-height:40px}
+.apptabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.bar{padding-bottom:calc(4px + env(safe-area-inset-bottom))!important}
+main{padding-bottom:190px!important}
+.offl{font-size:12px;color:var(--mut)}
