@@ -1,1 +1,12 @@
-{"uitleg":"Gelopen wandelingen, gedeeld tussen Safari en de app op het beginscherm. Sleutel = hoofdstuk.wandeling.","gelopen":{"1.1":"2026-12-15","2.1":"2026-12-16"}}
+{
+ "uitleg": "Gelopen en ingeplande wandelingen, gedeeld tussen al je apparaten. Sleutel = hoofdstuk.wandeling. Bijgewerkt met de knop Bijwerken in Mijn wandeljaar.",
+ "versie": 1,
+ "bijgewerkt": "2026-12-21T19:54:10.032Z",
+ "gelopen": {
+  "1.1": "2026-12-15",
+  "2.1": "2026-12-16"
+ },
+ "gepland": {
+  "3.1": "2026-12-21"
+ }
+}
