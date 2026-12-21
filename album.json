@@ -1,6 +1,6 @@
 {
  "uitleg": "Album van Mijn wandeljaar: per wandeling een tekst en max 4 foto's (zonder GPS in het bestand).",
- "versie": 2,
+ "versie": 3,
  "wandelingen": {
   "1.1": {
    "tekst": "Vanaf het station over de Sint Servaasbrug, de plek waar de Romeinen de Maas overstaken, en dan door het Stokstraatkwartier en over het Onze Lieve Vrouweplein naar de Helpoort.",
@@ -65,7 +65,7 @@
      "klein": "hoofdstuk-2/fotos/2-klein.jpg",
      "w": 1200,
      "h": 1600,
-     "bij": "Een witte duif die even poseerde.",
+     "bij": "Een witte duif die even poseerde hij hoopte waarschijnlijk op wat eten.",
      "tijd": "2026-12-16T13:13",
      "lat": 50.8519,
      "lon": 5.69294
@@ -75,7 +75,7 @@
      "klein": "hoofdstuk-2/fotos/3-klein.jpg",
      "w": 1200,
      "h": 1600,
-     "bij": "Even uitkijken over de Maas.",
+     "bij": "Even uitkijken over de Maas",
      "tijd": "2026-12-16T13:23",
      "lat": 50.85146,
      "lon": 5.69434
