@@ -59,8 +59,16 @@
   {
    "nr": 7,
    "titel": "Het Jekerdal",
-   "waar": "Jeker, Jekerdal",
-   "wandelingen": 2
+   "waar": "Jekerkwartier, Molen van Lombok, Hoeve Nekum",
+   "wandelingen": 2,
+   "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-7/",
+   "km": 6.7,
+   "url2": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-7/wandeling-2/",
+   "km2": 9.8,
+   "namen": [
+    "De Jeker in de stad",
+    "Het dal in"
+   ]
   },
   {
    "nr": 8,
