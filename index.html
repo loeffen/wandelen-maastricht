@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biografie van Maastricht · wandelingen</title>
 <meta name="description" content="Wandelingen door Maastricht die samen de biografie van de stad vertellen: per hoofdstuk een route, een luistergids, een A4 en een GPX. Met agenda, album en kaart.">
-<meta name="build" content="2026-12-21c">
+<meta name="build" content="2026-12-21d">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
@@ -24,22 +24,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fira Sans",system-ui,sans-serif}
 button,select,input{font:inherit;color:inherit}
-.hero{background:var(--acc);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 18px}
-.hero .lab{font-size:15px;opacity:.85}
-.hero h1{font-family:"Crimson Text",Georgia,serif;font-size:32px;line-height:1.1;margin:0}
-.hero .num{font-size:20px;font-weight:600;margin-top:6px}
-.sub{font-size:15px;opacity:.9}
-.dots{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:12px;max-width:560px}
-.dots span{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22)}
-.dots span.on{background:#ffd8a8}.dots span.pl{box-shadow:0 0 0 1.5px #ffd8a8 inset}.dots span.nx{box-shadow:0 0 0 2px #fff inset}
 .tabs{position:sticky;top:0;z-index:5;display:flex;background:var(--card);border-bottom:1px solid var(--line);padding:0 8px;overflow-x:auto}
 .tabs button{flex:1;min-width:max-content;border:0;background:none;padding:13px 12px 11px;font-weight:500;font-size:16px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--acc2);border-bottom-color:var(--acc2);font-weight:600}
 main{max-width:640px;margin:0 auto;padding:16px 16px 110px}
 section[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
-.next .lab{font-size:14px;color:var(--mut)}
-.next h2{font-family:"Crimson Text",Georgia,serif;font-size:24px;line-height:1.15;margin:2px 0 12px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn,.btns a,.btns button{min-height:46px;border-radius:12px;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:0 12px}
 .btn.main,.btns .main{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -142,7 +132,6 @@ ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:8px}
 /* ---------- app-schil ---------- */
 html{-webkit-text-size-adjust:100%}
 body{overscroll-behavior-y:none}
-.hero{padding:calc(14px + env(safe-area-inset-top)) 20px 16px}
 .hero[hidden]{display:none}
 .bar1{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
 .bar1[hidden]{display:none}
@@ -157,12 +146,7 @@ body{overscroll-behavior-y:none}
 .sync{bottom:calc(58px + env(safe-area-inset-bottom));padding-bottom:10px}
 main{padding-bottom:130px}
 /* Vandaag */
-.next .sub2{font-size:15px;color:var(--mut);margin:-8px 0 12px}
 .go-big{grid-column:1/-1;min-height:54px!important;font-size:17px!important}
-.lastalb{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:10px}
-.lastalb img{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--line)}
-.lastalb .t{flex:1;min-width:0}.lastalb small{display:block;color:var(--mut);font-size:13px}
-.lastalb b{font-family:"Crimson Text",Georgia,serif;font-size:20px;font-weight:600;line-height:1.15;display:block}
 /* Wandelingen */
 details.deel{margin-bottom:10px}
 details.deel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
@@ -173,17 +157,6 @@ details.deel>summary small{color:var(--mut);font-size:13px}
 details.deel>summary .pr{font-size:13px;color:var(--mut);white-space:nowrap}
 details.deel>summary::after{content:'›';font-size:24px;color:var(--mut);transition:transform .2s}
 details.deel[open]>summary::after{transform:rotate(90deg)}
-.chap{margin:8px 0 0 10px;padding-left:12px;border-left:3px solid var(--line)}
-.chap h4{margin:12px 0 4px;font-family:"Crimson Text",Georgia,serif;font-size:20px;font-weight:600;line-height:1.15;display:flex;gap:8px}
-.chap h4 .nr{color:var(--acc2);min-width:22px}
-.chap .waar{font-size:13px;color:var(--mut);margin:0 0 6px 30px}
-.wk{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 6px;margin-bottom:6px}
-.wk .ck{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--line);background:none;font-weight:600;font-size:17px;color:var(--acc2);cursor:pointer}
-.wk .ck.on{background:var(--acc);border-color:var(--acc);color:#fff}.wk .ck.pl{border:2px dashed var(--acc2)}
-.wk a{flex:1;min-width:0;color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
-.wk a .t{flex:1;min-width:0}.wk a b{font-weight:500;display:block;line-height:1.25}.wk a small{display:block;color:var(--mut);font-size:13px}
-.wk a::after{content:'›';font-size:22px;color:var(--mut)}
-.wk.off a{pointer-events:none}.wk.off a::after{content:''}.wk.off a b{color:var(--mut)}
 /* Album */
 .mstrip h3{margin:6px 4px 6px}
 .mrow{display:flex;gap:6px;overflow-x:auto;padding:0 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
@@ -223,26 +196,63 @@ details.deel[open]>summary::after{transform:rotate(90deg)}
 .prog2{font-size:14px;color:var(--mut);margin:8px 2px 0}
 .hint{font-size:13.5px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
 #dFoto{touch-action:pan-y}
+/* affiche van de volgende wandeling */
+.hero{background:var(--af,#8e2f1e);color:#fff}
+.hero .in{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px 22px}
+.hero .rt{height:min(28vh,250px);margin:0 0 14px}.hero .rt:empty{display:none}
+.route{display:block;width:100%;height:100%}
+.hero .lab{font-size:15px;opacity:.92}
+.hero h1{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:38px;line-height:1.02;margin:4px 0 6px;text-wrap:balance}
+.hero .sub2{font-size:15px;opacity:.92;margin:0 0 16px}
+.hero .btns a,.hero .btns button{padding:0 6px;border-color:rgba(255,255,255,.45);background:none;color:#fff}
+.hero .btns .main{background:#fffdf8;border-color:#fffdf8;color:var(--af,#8e2f1e)}
+.hero .btns .main.wait{background:none;color:#fff;border:1.5px dashed rgba(255,255,255,.55)}
+.stand{font-size:15px;margin:2px 2px 10px}.stand b{font-size:18px}
+.strook{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 18px;padding:0 16px 4px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}
+.strook::-webkit-scrollbar{display:none}
+.afk{flex:none;width:104px;height:138px;border-radius:12px;position:relative;overflow:hidden;background:var(--af,#8e2f1e);scroll-snap-align:start;color:#fff;text-decoration:none}
+.afk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.afk .route{padding:12px 10px 34px}
+.afk b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 5px;font:600 24px/1.1 "Crimson Text",Georgia,serif}
+.afk img~b{background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.cov .im.af{background:var(--af)}.cov .im.af .route{position:absolute;inset:0;padding:16px 16px 44px}.cov .im.af span{position:absolute;left:0;right:0;bottom:12px;color:#fff}
+/* tijdlijn */
+.voort{margin:0 2px 16px}.voort h2{font-family:"Crimson Text",Georgia,serif;font-size:29px;line-height:1.08;margin:0 0 6px}
+.voort p{margin:0;font-size:15px;color:var(--mut)}
+details.deel>summary b{color:var(--acc2)}
+.tl{padding:8px 0 4px 4px}
+.tr{position:relative;display:flex;align-items:center;gap:6px;padding:6px 0}
+.tr::before{content:'';position:absolute;left:37px;top:0;bottom:0;border-left:2px dashed var(--line)}
+.tr.done::before{border-left:3px solid var(--acc2);left:36.5px}
+.tr:first-child::before{top:50%}.tr:last-child::before{bottom:50%}
+.tr a{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.tr.off a{pointer-events:none}
+.zg{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--card);border:2px dashed var(--mut);color:var(--acc2);font:600 25px/1 "Crimson Text",Georgia,serif}
+.tr.off .zg{color:var(--mut);border-color:var(--line)}
+.tr.done .zg{border:3px solid var(--acc2)}
+.tr.nu .zg{border:3px solid var(--gold)}
+.zg img{width:100%;height:100%;object-fit:cover;display:block}.zg .route{padding:13px}
+.tr .t{flex:1;min-width:0}.tr .t small{display:block;color:var(--mut);font-size:13.5px;line-height:1.35}
+.tr .t b{display:block;font:600 20px/1.12 "Crimson Text",Georgia,serif;margin:1px 0}
+.tr.nu .t small:last-child{color:var(--acc2);font-weight:500}
+.tr .ck{position:relative;width:44px;height:44px;flex:none;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.tr .ck i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font:600 15px/1 "Fira Sans",system-ui,sans-serif;color:#fff}
+.tr .ck.on i{background:var(--acc);border-color:var(--acc)}
 </style>
 </head>
 <body>
-<div class="hero" id="hero">
-  <div class="lab">Biografie van Maastricht</div>
-  <h1>Mijn wandeljaar</h1>
-  <div class="num" id="count">0 van 66 wandelingen gelopen</div>
-  <div class="sub" id="sub">0 van 36 hoofdstukken af</div>
-  <div class="dots" id="dots" aria-hidden="true"></div>
-</div>
+<div class="hero" id="hero"><div class="in">
+  <div class="rt" id="nextRt"></div>
+  <div class="lab" id="nextLab">Je volgende wandeling</div>
+  <h1 id="nextTitle">Mijn wandeljaar</h1>
+  <p class="sub2" id="nextSub"></p>
+  <div class="btns"><a class="main go-big" id="nextOpen" href="#">▶ Start de wandeling</a><button id="nextPlan" type="button">Inplannen</button><a id="nextAll" href="#wandelingen">Tijdlijn</a></div>
+</div></div>
 <div class="bar1" id="bar1" hidden><button class="back" id="back" type="button" hidden>‹ Album</button><h1 id="barT">Wandelingen</h1></div>
 <main>
   <section id="t-vandaag">
-    <div class="card next" id="next">
-      <div class="lab" id="nextLab">Volgende wandeling</div>
-      <h2 id="nextTitle">…</h2>
-      <p class="sub2" id="nextSub"></p>
-      <div class="btns"><a class="main go-big" id="nextOpen" href="#">▶ Start de wandeling</a><button id="nextPlan" type="button">Inplannen</button><a id="nextAll" href="#wandelingen">Alle wandelingen</a></div>
-    </div>
-    <div id="lastAlb"></div>
+    <p class="stand" id="count"></p>
+    <div class="strook" id="strook"></div>
     <div class="card">
       <div class="calhead">
         <button class="nav" id="prev" type="button" aria-label="Vorige maand">‹</button>
@@ -262,8 +272,9 @@ details.deel[open]>summary::after{transform:rotate(90deg)}
   </section>
 
   <section id="t-wandelingen" hidden>
-    <p class="note" style="margin:0 2px 12px">Zes delen, van de Romeinen tot de nieuwste wijken. Elk hoofdstuk heeft één of meer wandelingen. Tik op het rondje om een wandeling af te vinken, of op de naam om de gids te openen.</p>
+    <div class="voort"><h2>Zo ver ben je in het verhaal</h2><p id="sub"></p></div>
     <div id="list"></div>
+    <p class="note">Tik op een wandeling om de gids te openen, of op het rondje rechts om hem af te vinken.</p>
     <div class="btns" style="margin-top:14px"><button id="share" type="button">Deel mijn voortgang</button><button id="undo" type="button">Ongedaan maken</button></div>
   </section>
 
@@ -444,7 +455,7 @@ function route(){
  $('hero').hidden=t!=='vandaag';$('bar1').hidden=t==='vandaag';$('back').hidden=t!=='detail';
  $('barT').textContent=t==='detail'?(walkLine(arg).nm):TITLES[t]||'';
  if(t==='album')renderAlbum();if(t==='kaart')renderKaart();if(t==='detail')renderDetail(arg);
- if(t==='wandelingen')openNextDeel();
+ if(t==='vandaag'||t==='wandelingen')render();if(t==='wandelingen')openNextDeel();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 document.querySelectorAll('.tabbar a').forEach(a=>a.addEventListener('click',e=>{if(location.hash==='#'+a.dataset.t){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}));
@@ -570,7 +581,7 @@ $('fPrev').onclick=()=>{if(fotoIdx>0){fotoIdx--;showFoto()}};$('fNext').onclick=
 function albumKeys(){const g=getG(),A=ALBUM.wandelingen||{};
  return [...new Set([...Object.keys(g),...Object.keys(A)])].filter(k=>g[k]||(A[k]&&A[k].fotos.length)).sort((a,b)=>(g[b]||'')<(g[a]||'')?-1:(g[b]||'')>(g[a]||'')?1:0)}
 async function renderAlbum(force){
- if(!ALBUM||force)await loadAlbumData();
+ if(!ALBUM||force)await loadAlbumData();await loadRoutes();
  const g=getG(),A=ALBUM.wandelingen||{},box=$('album');box.innerHTML='';
  const keys=albumKeys();
  if(!keys.length){box.innerHTML='<div class="card soon"><div class="ic">📷</div><h2>Nog leeg</h2><p>Zodra je een wandeling hebt gelopen, verschijnt hier een pagina met de route, je foto\'s en een paar zinnen.</p></div>';return}
@@ -586,7 +597,8 @@ async function renderAlbum(force){
  const grid=document.createElement('div');grid.className='covers';
  keys.forEach(k=>{const e=A[k]||{fotos:[]},w=walkLine(k),a=document.createElement('a');a.className='cov';a.href='#album/'+k;
   const f=e.fotos[0];
-  a.innerHTML=`<div class="im">${f?`<img loading="lazy" alt=""><span class="cnt">${e.fotos.length} 📷</span>`:'<span>📷<br>Foto\'s toevoegen</span>'}</div><div class="tt"><b></b><small></small></div>`;
+  const rs=f?'':routeSvg(k,'#f4d9b0',3);a.style.setProperty('--af',afKleur(k));
+  a.innerHTML=`<div class="im${rs?' af':''}">${f?`<img loading="lazy" alt=""><span class="cnt">${e.fotos.length} 📷</span>`:rs+`<span>${rs?'':'📷<br>'}Foto's toevoegen</span>`}</div><div class="tt"><b></b><small></small></div>`;
   if(f)a.querySelector('img').src=img(f.klein||f.src);
   a.querySelector('b').textContent=w.nm;a.querySelector('small').textContent=g[k]?fmt(g[k]):'nog niet afgevinkt';
   grid.appendChild(a)});
@@ -737,11 +749,30 @@ async function renderKaart(){
  setTimeout(()=>{bigMap.invalidateSize();const bb=bigLayer.getBounds();if(bb.isValid())bigMap.fitBounds(bb,{padding:[16,16]});else bigMap.setView([50.849,5.69],14)},30);
 }
 
+/* ---------- routetekeningen: de vorm van de route als affiche of zegel ---------- */
+const AFK=['#8e2f1e','#2f4b5a','#4a5a34','#6a3d52','#77501a'];
+const afKleur=id=>AFK[(walks().findIndex(x=>x.id===id)+AFK.length*2-2)%AFK.length]; /* wandeling 3 is rood */
+function routeSvg(id,kleur,dik){const r=(ROUTES||{})[id];if(!r||!r.lijn||r.lijn.length<2)return '';
+ const c=Math.cos(50.85*Math.PI/180),P=r.lijn.map(([a,b])=>[b*c,-a]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),s=100/Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0);
+ const Q=P.map(p=>[((p[0]-x0)*s).toFixed(1),((p[1]-y0)*s).toFixed(1)]),w=(Math.max(...xs)-x0)*s,h=(Math.max(...ys)-y0)*s;
+ return `<svg class="route" viewBox="${-dik*2} ${-dik*2} ${(w+dik*4).toFixed(1)} ${(h+dik*4).toFixed(1)}" aria-hidden="true"><path d="M${Q.map(q=>q.join()).join('L')}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${Q[0][0]}" cy="${Q[0][1]}" r="${dik*1.7}" fill="${kleur==='#f4d9b0'?'#fff':kleur}"/></svg>`}
+const eersteFoto=id=>{const e=ALBUM&&(ALBUM.wandelingen||{})[id],f=e&&e.fotos&&e.fotos[0];return f?img(f.klein||f.src):null};
+function renderStrook(){
+ const g=getG(),box=$('strook'),was=box.scrollLeft,eerst=!box.children.length;box.innerHTML='';let doel=null;
+ walks().filter(x=>(ROUTES||{})[x.id]||(g[x.id]&&eersteFoto(x.id))).forEach(x=>{const a=document.createElement('a'),f=g[x.id]&&eersteFoto(x.id);a.className='afk';a.style.setProperty('--af',afKleur(x.id));
+  a.href=g[x.id]?'#album/'+x.id:x.url||'#wandelingen';a.setAttribute('aria-label',walkLine(x.id).nm+(g[x.id]?', gelopen':''));
+  a.innerHTML=(f?'<img alt="" loading="lazy">':routeSvg(x.id,'#f4d9b0',3.6))+`<b>${esc(label(x.id))}</b>`;if(f)a.querySelector('img').src=f;
+  box.appendChild(a);if(!doel&&!g[x.id])doel=a});
+ /* de eerste keer: begin bij de laatste gelopen wandeling */
+ if(eerst&&doel&&doel.previousElementSibling)box.scrollLeft=doel.previousElementSibling.offsetLeft-16;else box.scrollLeft=was;
+}
+
 /* ---------- tekenen ---------- */
 const DELEN=[{n:'Deel 1',t:'Romeins en vroeg-middeleeuws',tijd:'± 50–1200',van:1,tot:2},{n:'Deel 2',t:'De ommuurde stad',tijd:'1229–1867',van:3,tot:10},
  {n:'Deel 3',t:'De industriestad',tijd:'19e eeuw',van:11,tot:14},{n:'Deel 4',t:'Dorpen die stad werden',tijd:'eeuwenlang tot 20e eeuw',van:15,tot:21},
  {n:'Deel 5',t:'De groeiende stad',tijd:'1900–1980',van:22,tot:30},{n:'Deel 6',t:'De nieuwe stad',tijd:'1980–nu',van:31,tot:35},{n:'Slot',t:'Van Bunde naar het Vrijthof',tijd:'',van:36,tot:99}];
-function openNextDeel(){const nx=walks().find(x=>!getG()[x.id]);document.querySelectorAll('details.deel').forEach(d=>{if(nx&&+d.dataset.van<=nx.c.nr&&nx.c.nr<=+d.dataset.tot)d.open=true})}
+/* open het deel waar je nu bent, en het deel ervoor */
+function openNextDeel(){const nx=walks().find(x=>!getG()[x.id]),ds=[...document.querySelectorAll('details.deel')],i=ds.findIndex(d=>nx&&+d.dataset.van<=nx.c.nr&&nx.c.nr<=+d.dataset.tot);if(i>=0)ds[i].open=true;if(i>0)ds[i-1].open=true}
 function render(){
  const g=getG(),p=getP(),ws=walks(),T=ws.length,done=ws.filter(x=>g[x.id]).length,
   chDone=CH.filter(c=>ws.filter(x=>x.c===c).every(x=>g[x.id])).length;
@@ -749,15 +780,14 @@ function render(){
  const pl=Object.entries(p).filter(([k])=>!g[k]).sort((a,b)=>a[1]<b[1]?-1:1)[0];
  const nx=(pl&&walkById(pl[0]))||ws.find(x=>!g[x.id]);
  const km=ws.reduce((a,x)=>a+(g[x.id]&&x.km||0),0);
- $('count').textContent=`${done} van ${T} wandelingen gelopen`+(km?` · ${kmTxt(Math.round(km*10)/10)}`:'');
- $('sub').textContent=`${chDone} van ${CH.length} hoofdstukken af`;
- $('dots').innerHTML=ws.map(x=>`<span class="${g[x.id]?'on':p[x.id]?'pl':nx&&x.id===nx.id?'nx':''}"></span>`).join('');
- if(nx){$('nextLab').textContent=p[nx.id]?'Ingepland · '+fmtLong(p[nx.id]):'Volgende wandeling · hoofdstuk '+nx.c.nr;$('nextTitle').textContent=nx.c.titel;
+ $('count').innerHTML=`<b>${done} van ${T}</b> wandelingen gelopen`+(km?`, samen ${kmTxt(Math.round(km*10)/10)}`:'');
+ $('sub').textContent=`${done} van ${T} wandelingen gelopen, ${chDone} van ${CH.length} hoofdstukken af.`;
+ if(nx){$('nextLab').textContent=p[nx.id]?'Ingepland · '+fmtLong(p[nx.id]):'Je volgende wandeling · hoofdstuk '+nx.c.nr;$('nextRt').innerHTML=routeSvg(nx.id,'#f4d9b0',2);$('hero').style.setProperty('--af',afKleur(nx.id));$('nextTitle').textContent=nx.c.titel;
   $('nextSub').textContent=[nx.c.w>1?wnaam(nx):'',nx.km?kmTxt(nx.km):'',nx.url?'start en finish Station Maastricht':''].filter(Boolean).join(' · ');
   $('nextOpen').href=nx.url||'#wandelingen';$('nextOpen').textContent=nx.url?'▶ Start de wandeling':'Gids nog niet klaar';$('nextOpen').classList.toggle('wait',!nx.url);
   $('nextPlan').hidden=false;$('nextPlan').textContent=p[nx.id]?'Andere datum':'Inplannen';
   $('nextPlan').onclick=()=>{const d=p[nx.id]||today();cur=new Date(pdate(d).getFullYear(),pdate(d).getMonth(),1);renderCal();openDay(d);$('dSel').value=nx.id}}
- else{$('nextLab').textContent='Klaar';$('nextTitle').textContent='Alle hoofdstukken gelopen.';$('nextSub').textContent='';$('nextOpen').href='#album';$('nextOpen').textContent='Bekijk je album';$('nextPlan').hidden=true}
+ else{$('nextLab').textContent='Klaar';$('nextRt').innerHTML='';$('nextTitle').textContent='Alle hoofdstukken gelopen.';$('nextSub').textContent='';$('nextOpen').href='#album';$('nextOpen').textContent='Bekijk je album';$('nextPlan').hidden=true}
  renderCal();
  /* ingepland en recent */
  const item=(id,date,t)=>{const w=walkLine(id),b=document.createElement('button');b.type='button';const late=t==='p'&&date<today();b.className='item'+(late?' late':'');
@@ -767,7 +797,7 @@ function render(){
  up.forEach(([k,d])=>$('up').appendChild(item(k,d,'p')));
  const rec=Object.entries(g).sort((a,b)=>a[1]<b[1]?1:-1).slice(0,3);$('recent').innerHTML=rec.length?'':'<p class="note">Nog niets gelopen.</p>';
  rec.forEach(([k,d])=>$('recent').appendChild(item(k,d,'g')));
- renderLastAlb();
+ renderStrook();
  /* wandelingen per deel */
  $('undo').disabled=!lastToggled;
  const open=new Set([...document.querySelectorAll('details.deel[open]')].map(d=>d.dataset.van));
@@ -776,29 +806,20 @@ function render(){
   const dw=ws.filter(x=>cs.includes(x.c)),dn=dw.filter(x=>g[x.id]).length;
   const det=document.createElement('details');det.className='deel';det.dataset.van=D.van;det.dataset.tot=D.tot;if(open.has(String(D.van)))det.open=true;
   det.innerHTML=`<summary><span class="t"><small>${esc(D.n)}${D.tijd?' · '+esc(D.tijd):''}</small><b>${esc(D.t)}</b></span><span class="pr">${dn}/${dw.length}</span></summary>`;
-  cs.forEach(c=>{const ch=document.createElement('div');ch.className='chap';
-   ch.innerHTML=`<h4><span class="nr">${c.nr}</span><span></span></h4>${c.waar?'<p class="waar"></p>':''}`;
-   ch.querySelector('h4 span+span').textContent=c.titel;if(c.waar)ch.querySelector('.waar').textContent=c.waar;
-   ws.filter(x=>x.c===c).forEach(x=>{const r=document.createElement('div');r.className='wk'+(x.url?'':' off');
-    const on=!!g[x.id];
-    r.innerHTML=`<button class="ck ${on?'on':p[x.id]?'pl':''}" type="button">${on?'✓':''}</button><a><span class="t"><b></b><small></small></span></a>`;
-    const ck=r.querySelector('.ck');ck.setAttribute('aria-label',(on?'Gelopen: ':'Niet gelopen: ')+wname(x));ck.onclick=()=>toggle(x.id);
-    const a=r.querySelector('a');a.href=x.url||'#';
-    a.querySelector('b').textContent=c.w>1?wnaam(x):(x.url?'De wandeling':'Wandeling');
-    a.querySelector('small').textContent=[x.km?kmTxt(x.km):'',on?'gelopen '+fmt(g[x.id]):p[x.id]?'ingepland '+fmt(p[x.id]):x.url?'gids klaar':'binnenkort'].filter(Boolean).join(' · ');
-    ch.appendChild(r)});
-   det.appendChild(ch)});
+  const tl=document.createElement('div');tl.className='tl';
+  dw.forEach(x=>{const c=x.c,on=!!g[x.id],f=on&&eersteFoto(x.id),r=document.createElement('div'),eigen=c.namen&&c.namen[x.k-1];
+   r.className='tr'+(on?' done':nx&&x.id===nx.id?' nu':'')+(x.url||on?'':' off');
+   r.innerHTML=`<a><span class="zg">${f?'<img alt="" loading="lazy">':routeSvg(x.id,'currentColor',4.5)||esc(label(x.id))}</span><span class="t"><small></small><b></b><small></small></span></a><button class="ck ${on?'on':''}" type="button"><i>${on?'✓':''}</i></button>`;
+   if(f)r.querySelector('img').src=f;
+   const a=r.querySelector('a'),[boven,onder]=r.querySelectorAll('small');a.href=x.url||(on?'#album/'+x.id:'#wandelingen');
+   boven.textContent=c.nr+(c.w>1?' · '+(eigen?c.titel:`wandeling ${x.k} van ${c.w}`):'');
+   r.querySelector('b').textContent=eigen||c.titel;
+   onder.textContent=[x.km?kmTxt(x.km):'',on?'gelopen op '+fmt(g[x.id]):p[x.id]?'ingepland op '+fmt(p[x.id]):x.url?'gids klaar':c.waar||'binnenkort'].filter(Boolean).join(' · ');
+   const ck=r.querySelector('.ck');ck.setAttribute('aria-label',(on?'Gelopen: ':'Niet gelopen: ')+wname(x));ck.onclick=()=>toggle(x.id);
+   tl.appendChild(r)});
+  det.appendChild(tl);
   $('list').appendChild(det)});
  syncBar();
-}
-async function renderLastAlb(){
- const box=$('lastAlb');if(!ALBUM){box.innerHTML='';return}
- const g=getG(),k=albumKeys().find(k=>((ALBUM.wandelingen[k]||{}).fotos||[]).length);if(!k){box.innerHTML='';return}
- const e=ALBUM.wandelingen[k],a=document.createElement('a');a.className='card lastalb';a.href='#album/'+k;
- a.innerHTML=`<img alt=""><span class="t"><small>Laatst in je album</small><b></b><small></small></span>`;
- a.querySelector('img').src=img(e.fotos[0].klein||e.fotos[0].src);a.querySelector('b').textContent=walkLine(k).nm;
- a.querySelectorAll('small')[1].textContent=(g[k]?fmt(g[k])+' · ':'')+e.fotos.length+" foto's";
- box.innerHTML='';box.appendChild(a);
 }
 $('undo').onclick=()=>{if(!lastToggled)return;if(lastToggled.was)setWalked(lastToggled.id,lastToggled.was);else remove(lastToggled.id);lastToggled=null;render()};
 $('share').onclick=async()=>{const g=getG(),ws=walks(),n=ws.filter(x=>g[x.id]).length,ch=CH.filter(c=>ws.filter(x=>x.c===c).every(x=>g[x.id]));
@@ -807,10 +828,10 @@ $('share').onclick=async()=>{const g=getG(),ws=walks(),n=ws.filter(x=>g[x.id]).l
  try{await navigator.clipboard.writeText(text);$('share').textContent='Tekst gekopieerd'}catch(e){location.href='mailto:?subject=Mijn%20wandeljaar&body='+encodeURIComponent(text)}};
 if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('tip').hidden=true;
 
-async function refresh(){try{const rem=await loadRemote();merge(rem);render();if(!$('t-album').hidden)renderAlbum(true);else loadAlbumData().then(renderLastAlb);if(!$('t-kaart').hidden)renderKaart();if(dayOpen&&$('dDay').open)fillDay()}catch(e){}}
+async function refresh(){try{const rem=await loadRemote();merge(rem);render();if(!$('t-album').hidden)renderAlbum(true);else loadAlbumData().then(render);if(!$('t-kaart').hidden)renderKaart();if(dayOpen&&$('dDay').open)fillDay()}catch(e){}}
 route();
 render();
-loadAlbumData().then(renderLastAlb);
+Promise.all([loadAlbumData(),loadRoutes()]).then(render);
 fetch('hoofdstukken.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hoofdstukken)){
  CH=j.hoofdstukken.map(c=>{const w=+c.wandelingen||1,urls=[],km=[];for(let k=1;k<=w;k++){const s=k>1?String(k):'';
   urls.push(c['url'+s]?(k>1?`hoofdstuk-${c.nr}/wandeling-${k}/`:`hoofdstuk-${c.nr}/`):null);km.push(c['km'+s]?+c['km'+s]:null)}
