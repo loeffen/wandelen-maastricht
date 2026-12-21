@@ -9,7 +9,8 @@ self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await self.clients.claim()})())});
 const key=u=>{const x=new URL(u);x.search='';x.hash='';return x.href};
 async function put(req,res){if(res&&((res.ok&&res.status===200)||res.type==='opaque')){const c=await caches.open(C);await c.put(key(req.url),res.clone())}return res}
-async function netFirst(req){try{const r=await fetch(req);if(r.ok)put(req,r.clone());return r}catch(e){const m=await caches.match(key(req.url));if(m)return m;throw e}}
+async function netFirst(req){try{const r=await(req.mode!=='navigate'&&req.url.includes(BASE+'app/')?fetch(req,{cache:'no-cache'}):fetch(req)); /* programma en opmaak horen bij elkaar: nooit een oude kopie */
+ if(r.ok)put(req,r.clone());return r}catch(e){const m=await caches.match(key(req.url));if(m)return m;throw e}}
 async function ranged(req,res){const h=req.headers.get('range'),m=/bytes=(\d*)-(\d*)/.exec(h||'');if(!m)return res;
  const b=await res.blob(),n=b.size,s=m[1]?+m[1]:n-+m[2],e=m[1]&&m[2]?Math.min(+m[2],n-1):n-1;
  return new Response(b.slice(s,e+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${s}-${e}/${n}`,'Content-Length':String(e-s+1),'Accept-Ranges':'bytes'}})}
