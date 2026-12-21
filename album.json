@@ -1,0 +1,96 @@
+{
+ "uitleg": "Album van Mijn wandeljaar: per wandeling een tekst en max 4 foto's (zonder GPS in het bestand).",
+ "versie": 1,
+ "wandelingen": {
+  "1.1": {
+   "tekst": "Vanaf het station over de Sint Servaasbrug naar de plek waar de Romeinen de Maas overstaken, en dan door het Stokstraatkwartier en over het Onze Lieve Vrouweplein naar de Helpoort. Een eerste kennismaking met de oudste kern van de stad.",
+   "fotos": [
+    {
+     "src": "hoofdstuk-1/fotos/1.jpg",
+     "klein": "hoofdstuk-1/fotos/1-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Spelende kinderen in brons, vlak bij de Bisschopsmolen.",
+     "tijd": "2026-12-15T11:29",
+     "lat": 50.84691,
+     "lon": 5.69172
+    },
+    {
+     "src": "hoofdstuk-1/fotos/2.jpg",
+     "klein": "hoofdstuk-1/fotos/2-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Een oud blauw straatnaambord: St. Hilariusstraat.",
+     "tijd": "2026-12-15T11:33",
+     "lat": 50.84595,
+     "lon": 5.69161
+    },
+    {
+     "src": "hoofdstuk-1/fotos/3.jpg",
+     "klein": "hoofdstuk-1/fotos/3-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Een ronde toren van de oude stadsmuur, met een fontein in het groene water.",
+     "tijd": "2026-12-15T11:42",
+     "lat": 50.84402,
+     "lon": 5.69403
+    },
+    {
+     "src": "hoofdstuk-1/fotos/4.jpg",
+     "klein": "hoofdstuk-1/fotos/4-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Een stenen beeldje in een smal steegje.",
+     "tijd": "2026-12-15T12:02",
+     "lat": 50.84617,
+     "lon": 5.69358
+    }
+   ]
+  },
+  "2.1": {
+   "tekst": "Over de Wilhelminabrug naar het Vrijthof en de Sint-Servaasbasiliek, het hart van de pelgrimsstad. Terug via de Markt en de Maasoever, met de Sint-Martinuskerk van Wyck aan de overkant.",
+   "fotos": [
+    {
+     "src": "hoofdstuk-2/fotos/1.jpg",
+     "klein": "hoofdstuk-2/fotos/1-klein.jpg",
+     "w": 1600,
+     "h": 1200,
+     "bij": "Vanaf de Maas zie je de Sint-Martinuskerk in Wyck aan de overkant.",
+     "tijd": "2026-12-16T13:07",
+     "lat": 50.85172,
+     "lon": 5.69621
+    },
+    {
+     "src": "hoofdstuk-2/fotos/2.jpg",
+     "klein": "hoofdstuk-2/fotos/2-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Een witte duif die even poseerde.",
+     "tijd": "2026-12-16T13:13",
+     "lat": 50.8519,
+     "lon": 5.69294
+    },
+    {
+     "src": "hoofdstuk-2/fotos/3.jpg",
+     "klein": "hoofdstuk-2/fotos/3-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Even uitkijken over de Maas.",
+     "tijd": "2026-12-16T13:23",
+     "lat": 50.85146,
+     "lon": 5.69434
+    },
+    {
+     "src": "hoofdstuk-2/fotos/4.jpg",
+     "klein": "hoofdstuk-2/fotos/4-klein.jpg",
+     "w": 1200,
+     "h": 1600,
+     "bij": "Het Bergportaal van de Sint-Servaasbasiliek aan het Keizer Karelplein.",
+     "tijd": "2026-12-16T15:10",
+     "lat": 50.84938,
+     "lon": 5.68664
+    }
+   ]
+  }
+ }
+}

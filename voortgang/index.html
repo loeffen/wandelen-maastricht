@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mijn wandeljaar · Biografie van Maastricht</title>
-<meta name="build" content="2026-12-20a">
+<meta name="build" content="2026-12-21a">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wandelen">
 <meta name="theme-color" content="#8e2f1e">
+<link rel="stylesheet" href="../lib/leaflet/leaflet.css">
+<script src="../lib/leaflet/leaflet.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#1b1916);--card:light-dark(#fffdf8,#25221e);--ink:light-dark(#2e2a25,#efe8dc);--mut:light-dark(#7a6e60,#a89c8c);--acc:#8e2f1e;--acc2:light-dark(#8e2f1e,#e58a72);--gold:#e0a458;--line:light-dark(#e2d8c6,#3a352e);--ok:light-dark(#2f6b3a,#8fd19e)}
@@ -81,7 +83,7 @@ h3{font-size:15px;color:var(--mut);font-weight:500;margin:20px 4px 6px}
 footer{font-size:13px;color:var(--mut);margin-top:20px}footer a,footer button{color:var(--acc2)}
 footer button{background:none;border:0;padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
 /* balk Bijwerken */
-.sync{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sync{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
 .sync[hidden]{display:none}
 .sync .msg{flex:1;font-size:14px;line-height:1.3}
 .sync .btn{flex:none}
@@ -103,6 +105,36 @@ select,input.tok{width:100%;min-height:46px;border:1.5px solid var(--line);borde
 ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:8px}
 .steps b{white-space:nowrap}
 .dlg a{color:var(--acc2)}
+/* album en kaart */
+.alb{padding:0;overflow:hidden}
+.alb .hd{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+.alb .hd .t{flex:1;min-width:0}.alb .hd h2{font-family:"Crimson Text",Georgia,serif;font-size:23px;line-height:1.1;margin:0}
+.alb .hd small{display:block;color:var(--mut);font-size:13px}
+.mini{height:210px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--line)}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}
+.ph button{position:relative;border:0;padding:0;aspect-ratio:1;overflow:hidden;border-radius:8px;cursor:pointer;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .pn,.pin{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:600 13px/24px "Fira Sans",system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.pin{position:static;display:block}
+.alb .tx{padding:8px 14px 0;margin:0;font-family:"Crimson Text",Georgia,serif;font-size:19px;line-height:1.4}
+.alb .cap{padding:4px 14px 0;margin:0;font-size:14px;color:var(--mut)}
+.alb .cap li{margin-bottom:2px}
+.alb .ft{padding:10px 14px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.alb .ft .btn{min-height:40px;font-size:14px;flex:1}
+.alb textarea,.alb input.bij{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-size:16px}
+.alb textarea{min-height:120px;font-family:"Crimson Text",Georgia,serif;font-size:18px}
+.alb .ed{padding:8px 14px 0}.alb .ed label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+.nofoto{padding:10px 14px 0;margin:0;font-size:14px;color:var(--mut)}
+.mini,#bigmap{position:relative;z-index:0;isolation:isolate}
+#bigmap{height:calc(100vh - 300px);min-height:380px;border-radius:16px;border:1px solid var(--line);background:var(--line)}
+.ksum{font-size:15px;margin:0 2px 10px}
+.ksum b{font-size:22px;color:var(--acc2)}
+.leaflet-popup-content{font:14px/1.4 "Fira Sans",system-ui,sans-serif;margin:10px 12px}
+.leaflet-popup-content img{width:180px;border-radius:6px;display:block;margin-bottom:4px}
+#dFoto{width:min(900px,calc(100vw - 12px));background:#111;color:#eee}
+#dFoto img{display:block;width:100%;max-height:calc(100vh - 150px);object-fit:contain}
+#dFoto .dlg{padding:10px 14px 14px}#dFoto .x{background:#222;color:#eee;border-color:#444}
+#dFoto .nv{display:flex;gap:8px;margin-top:8px}#dFoto .nv button{flex:1;min-height:40px;border-radius:10px;border:1px solid #444;background:#222;color:#eee}
 </style>
 </head>
 <body>
@@ -150,13 +182,14 @@ ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:8px}
   </section>
 
   <section id="t-album" hidden>
-    <div class="card soon"><div class="ic">📷</div><h2>Album · binnenkort</h2>
-      <p>Per gelopen wandeling twee of drie foto's met een paar zinnen. De foto's komen als speldjes op het routekaartje, op de plek waar je ze nam.</p></div>
+    <div id="album"><p class="note">Album laden…</p></div>
+    <p class="note">Foto's toevoegen: zet max 4 foto's in de map van het hoofdstuk, naast de PDF, en meld het. Ik verklein ze, prik ze op de kaart en haal de locatie uit de bestanden.</p>
   </section>
 
   <section id="t-kaart" hidden>
-    <div class="card soon"><div class="ic">🗺️</div><h2>Kaart · binnenkort</h2>
-      <p>Eén kaart van Maastricht waarop al je gelopen routes samen de stad inkleuren, met het totaal aantal kilometers.</p></div>
+    <p class="ksum" id="ksum"></p>
+    <div id="bigmap"></div>
+    <div class="legend"><span><i style="display:inline-block;width:26px;height:5px;background:var(--acc);border-radius:3px"></i> gelopen</span><span><i style="display:inline-block;width:26px;border-top:3px dashed var(--mut)"></i> nog te lopen</span><span><i class="pin" style="width:18px;height:18px;font-size:0"></i> foto</span></div>
   </section>
 
   <p class="tip" id="tip"><b>Op je beginscherm:</b> open deze pagina in Safari, tik op Deel <span aria-hidden="true">⎙</span> en kies <i>Zet op beginscherm</i>. Open daarna je wandelingen altijd via dat icoon.</p>
@@ -177,6 +210,9 @@ ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin-bottom:8px}
   <div class="btns" style="margin-top:10px"><button class="main" id="dAddG" type="button">✓ Gelopen</button><button id="dAddP" type="button">Inplannen</button></div>
   <p class="err" id="dErr" hidden></p>
 </div></dialog>
+
+<dialog id="dFoto"><button class="x" type="button" data-close aria-label="Sluiten" style="position:absolute;right:10px;top:10px;z-index:2">✕</button>
+  <img id="fImg" alt=""><div class="dlg"><div id="fCap"></div><div class="nv"><button id="fPrev" type="button">‹ Vorige</button><button id="fNext" type="button">Volgende ›</button></div></div></dialog>
 
 <dialog id="dKey"><div class="dlg">
   <button class="x" type="button" data-close aria-label="Sluiten">✕</button>
@@ -302,8 +338,9 @@ function toggle(id){const g=getG();if(g[id]){lastToggled={id,was:g[id]};remove(i
 
 /* ---------- tabbladen ---------- */
 function showTab(t){if(!$('t-'+t))t='agenda';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
- document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='t-'+t)}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);showTab(b.dataset.tab)});
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=='t-'+t);
+ if(t==='album')renderAlbum();if(t==='kaart')renderKaart()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);showTab(b.dataset.tab);scrollTo(0,0)});
 
 /* ---------- kalender ---------- */
 let cur=new Date();cur=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -383,6 +420,95 @@ $('keySave').onclick=async()=>{const v=$('keyIn').value.trim(),m=$('keyMsg');m.h
 $('keyTest').onclick=async()=>{const m=$('keyMsg2');m.hidden=false;m.textContent='Even testen…';try{const t=await testKey();m.textContent=t.ok&&t.push?'✓ De sleutel werkt.':'De sleutel werkt niet meer. Haal hem weg en maak een nieuwe.'}catch(e){m.textContent='Testen lukte niet. Heb je internet?'}};
 $('keyDel').onclick=()=>{localStorage.removeItem(TKEY);openKey()};
 
+
+/* ---------- album en kaart ---------- */
+let ROUTES=null,ALBUM=null;
+const hasL=()=>typeof L!=='undefined';
+const TILE='https://tile.openstreetmap.org/{z}/{x}/{y}.png',ATTR='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+function mkMap(el,opt){const m=L.map(el,Object.assign({zoomControl:true,attributionControl:true},opt||{}));L.tileLayer(TILE,{maxZoom:19,attribution:ATTR}).addTo(m);return m}
+const pinIcon=n=>L.divIcon({className:'',html:`<span class="pin">${n}</span>`,iconSize:[24,24],iconAnchor:[12,12]});
+async function loadAlbumData(){
+ const loc=rd('wm-album',null);let rem=null;
+ try{if(token()){const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album.json?ref=${BRANCH}&n=${Date.now()}`,{cache:'no-store',headers:{Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'}});if(r.ok){const j=await r.json();rem=JSON.parse(b64d(j.content))}}}catch(e){}
+ if(!rem)try{const r=await fetch('../album.json?n='+Date.now(),{cache:'no-store'});if(r.ok)rem=await r.json()}catch(e){}
+ ALBUM=loc&&(!rem||(+loc.versie||0)>(+rem.versie||0))?loc:(rem||{wandelingen:{}});
+}
+async function loadRoutes(){if(ROUTES)return;try{const r=await fetch('../routes.json',{cache:'no-cache'});ROUTES=r.ok?(await r.json()).routes:{}}catch(e){ROUTES={}}}
+let albumMaps=[],fotoList=[],fotoIdx=0;
+function openFoto(list,i){fotoList=list;fotoIdx=i;showFoto();$('dFoto').showModal()}
+function showFoto(){const f=fotoList[fotoIdx];$('fImg').src='../'+f.src;$('fImg').alt=f.bij||'';
+ $('fCap').textContent=`${fotoIdx+1}/${fotoList.length} · `+(f.bij||'')+(f.tijd?` (${f.tijd.slice(11)} uur)`:'');$('fPrev').disabled=fotoIdx===0;$('fNext').disabled=fotoIdx===fotoList.length-1}
+$('fPrev').onclick=()=>{if(fotoIdx>0){fotoIdx--;showFoto()}};$('fNext').onclick=()=>{if(fotoIdx<fotoList.length-1){fotoIdx++;showFoto()}};
+async function renderAlbum(force){
+ if(!ALBUM||force)await loadAlbumData();await loadRoutes();
+ albumMaps.forEach(m=>m.remove());albumMaps=[];
+ const g=getG(),A=ALBUM.wandelingen||{},box=$('album');box.innerHTML='';
+ const keys=[...new Set([...Object.keys(g),...Object.keys(A)])].sort((a,b)=>(g[b]||'')<(g[a]||'')?-1:1);
+ if(!keys.length){box.innerHTML='<div class="card soon"><div class="ic">📷</div><h2>Nog leeg</h2><p>Zodra je een wandeling hebt gelopen, verschijnt hier een pagina met de route, je foto\'s en een paar zinnen.</p></div>';return}
+ keys.forEach(k=>{const e=A[k]||{tekst:'',fotos:[]},w=walkLine(k),c=document.createElement('div');c.className='card alb';
+  c.innerHTML=`<div class="hd"><i class="bd g">${esc(label(k))}</i><div class="t"><h2>${esc(w.nm)}</h2><small>${g[k]?fmtLong(g[k]):'nog niet afgevinkt'}${w.km?' · '+kmTxt(w.km):''}</small></div></div>
+   <div class="mini"></div>
+   ${e.fotos.length?'<div class="ph"></div>':'<p class="nofoto">Nog geen foto\'s bij deze wandeling.</p>'}
+   <p class="tx"></p><ol class="cap"></ol>
+   <div class="ft"><button class="btn" data-a="edit" type="button">Tekst aanpassen</button>${walkById(k)&&walkById(k).url?`<a class="btn" href="${walkById(k).url}">Open de gids</a>`:''}</div>`;
+  c.querySelector('.tx').textContent=e.tekst||'Nog geen tekst. Tik op Tekst aanpassen om iets te schrijven.';
+  if(!e.tekst)c.querySelector('.tx').style.color='var(--mut)';
+  const ph=c.querySelector('.ph');
+  e.fotos.forEach((f,i)=>{if(ph){const b=document.createElement('button');b.type='button';b.innerHTML=`<img loading="lazy" src="../${esc(f.klein||f.src)}" alt=""><span class="pn">${i+1}</span>`;b.querySelector('img').alt=f.bij||'Foto '+(i+1);b.onclick=()=>openFoto(e.fotos,i);ph.appendChild(b)}
+   if(f.bij){const li=document.createElement('li');li.textContent=f.bij;c.querySelector('.cap').appendChild(li)}});
+  c.querySelector('[data-a=edit]').onclick=()=>editAlbum(c,k);
+  box.appendChild(c);
+  const r=ROUTES[k],mel=c.querySelector('.mini');
+  if(hasL()&&r){const m=mkMap(mel,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});const line=L.polyline(r.lijn,{color:'#8e2f1e',weight:4}).addTo(m);
+   e.fotos.forEach((f,i)=>{if(f.lat!=null)L.marker([f.lat,f.lon],{icon:pinIcon(i+1)}).addTo(m).on('click',()=>openFoto(e.fotos,i))});
+   m.fitBounds(line.getBounds(),{padding:[14,14]});albumMaps.push(m)}else mel.remove();
+ });
+}
+function editAlbum(c,k){
+ const e=JSON.parse(JSON.stringify((ALBUM.wandelingen||{})[k]||{tekst:'',fotos:[]}));
+ const ed=document.createElement('div');ed.className='ed';
+ ed.innerHTML='<label>Over de wandeling</label><textarea></textarea>'+e.fotos.map((f,i)=>`<label>Bij foto ${i+1}</label><input class="bij" data-i="${i}">`).join('')+
+  '<div class="ft" style="padding:10px 0 0"><button class="btn main" data-a="save" type="button">Opslaan</button><button class="btn" data-a="cancel" type="button">Annuleren</button></div><p class="err" hidden></p>';
+ ed.querySelector('textarea').value=e.tekst||'';ed.querySelectorAll('input.bij').forEach(x=>x.value=e.fotos[+x.dataset.i].bij||'');
+ c.querySelector('.tx').hidden=true;c.querySelector('.cap').hidden=true;c.querySelector('.ft').hidden=true;c.querySelector('.ft').before(ed);
+ ed.querySelector('[data-a=cancel]').onclick=()=>renderAlbum();
+ ed.querySelector('[data-a=save]').onclick=async ev=>{
+  const msg=ed.querySelector('.err');if(!token()){openKey();return}
+  const b=ev.currentTarget;b.disabled=true;b.textContent='Bezig…';msg.hidden=true;
+  try{await saveAlbum(k,ed.querySelector('textarea').value.trim(),[...ed.querySelectorAll('input.bij')].map(x=>x.value.trim()));renderAlbum()}
+  catch(err){msg.hidden=false;msg.textContent=err.status===401||err.status===403||err.status===404?'De sleutel werkt niet (meer). Kijk onderaan bij GitHub-sleutel.':'Opslaan lukte niet. Heb je internet? Probeer het nog eens.';b.disabled=false;b.textContent='Opslaan'}};
+}
+async function saveAlbum(k,tekst,bij,retry){
+ const H={Authorization:'Bearer '+token(),Accept:'application/vnd.github+json'};
+ const r=await fetch(`https://api.github.com/repos/${REPO}/contents/album.json?ref=${BRANCH}&n=${Date.now()}`,{cache:'no-store',headers:H});
+ if(!r.ok){const e=new Error();e.status=r.status;throw e}
+ const j=await r.json(),a=JSON.parse(b64d(j.content));a.wandelingen=a.wandelingen||{};
+ const e=a.wandelingen[k]=a.wandelingen[k]||{tekst:'',fotos:[]};e.tekst=tekst;e.fotos.forEach((f,i)=>{if(bij[i]!=null)f.bij=bij[i]});
+ a.versie=(+a.versie||0)+1;
+ const dev=/iPhone/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)?'iPad':/Mac/.test(navigator.userAgent)?'Mac':'een apparaat';
+ const p=await fetch(`https://api.github.com/repos/${REPO}/contents/album.json`,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({message:`Album ${k} aangepast vanaf ${dev}`,content:b64e(JSON.stringify(a,null,1)+'\n'),sha:j.sha,branch:BRANCH})});
+ if((p.status===409||p.status===422)&&!retry)return saveAlbum(k,tekst,bij,true);
+ if(!p.ok){const e=new Error();e.status=p.status;throw e}
+ ALBUM=a;wr('wm-album',a);
+}
+let bigMap=null,bigLayer=null;
+async function renderKaart(){
+ await loadRoutes();if(!ALBUM)await loadAlbumData();
+ const g=getG(),ws=walks();
+ const online=ws.filter(x=>ROUTES[x.id]),walked=online.filter(x=>g[x.id]);
+ const km=ws.reduce((a,x)=>a+(g[x.id]&&(x.km||(ROUTES[x.id]||{}).km)||0),0);
+ const nf=Object.entries(ALBUM.wandelingen||{}).reduce((a,[k,e])=>a+(g[k]?e.fotos.length:0),0);
+ $('ksum').innerHTML=`<b>${kmTxt(Math.round(km*10)/10)||'0 km'}</b> gelopen · ${walked.length} van ${online.length} wandelingen met gids${nf?` · ${nf} foto's`:''}`;
+ if(!hasL()){$('bigmap').textContent='De kaart kon niet laden.';return}
+ if(!bigMap)bigMap=mkMap($('bigmap'));
+ if(bigLayer)bigLayer.remove();bigLayer=L.featureGroup().addTo(bigMap);
+ online.filter(x=>!g[x.id]).forEach(x=>L.polyline(ROUTES[x.id].lijn,{color:'#7a6e60',weight:3,opacity:.6,dashArray:'6 6'}).bindPopup(`<b>${esc(label(x.id))}</b> ${esc(walkLine(x.id).nm)}<br>nog te lopen${x.url?` · <a href="${x.url}">gids</a>`:''}`).addTo(bigLayer));
+ walked.forEach(x=>L.polyline(ROUTES[x.id].lijn,{color:'#8e2f1e',weight:5,opacity:.85}).bindPopup(`<b>${esc(label(x.id))}</b> ${esc(walkLine(x.id).nm)}<br>gelopen ${fmt(g[x.id])}`).addTo(bigLayer));
+ Object.entries(ALBUM.wandelingen||{}).forEach(([k,e])=>{if(!g[k])return;e.fotos.forEach((f,i)=>{if(f.lat==null)return;
+  L.marker([f.lat,f.lon],{icon:pinIcon(label(k))}).bindPopup(`<img src="../${esc(f.klein||f.src)}" alt="">${esc(f.bij||'')}`).addTo(bigLayer)})});
+ setTimeout(()=>{bigMap.invalidateSize();const bb=bigLayer.getBounds();if(bb.isValid())bigMap.fitBounds(bb,{padding:[16,16]});else bigMap.setView([50.849,5.69],14)},30);
+}
+
 /* ---------- tekenen ---------- */
 function render(){
  const g=getG(),p=getP(),ws=walks(),T=ws.length,done=ws.filter(x=>g[x.id]).length,
@@ -425,7 +551,7 @@ $('share').onclick=async()=>{const g=getG(),ws=walks(),n=ws.filter(x=>g[x.id]).l
  try{await navigator.clipboard.writeText(text);$('share').textContent='Tekst gekopieerd'}catch(e){location.href='mailto:?subject=Mijn%20wandeljaar&body='+encodeURIComponent(text)}};
 if(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('tip').hidden=true;
 
-async function refresh(){try{const rem=await loadRemote();merge(rem);render();if(dayOpen&&$('dDay').open)fillDay()}catch(e){}}
+async function refresh(){try{const rem=await loadRemote();merge(rem);render();if(!$('t-album').hidden)renderAlbum(true);if(!$('t-kaart').hidden)renderKaart();if(dayOpen&&$('dDay').open)fillDay()}catch(e){}}
 showTab(location.hash.slice(1));
 render();
 fetch('../hoofdstukken.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.hoofdstukken)){
