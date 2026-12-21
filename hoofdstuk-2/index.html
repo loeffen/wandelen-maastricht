@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-21b">
+<meta name="build" content="2026-12-21c">
 <script>/* altijd de nieuwste versie, ook als app op het beginscherm */
 (function(){function chk(){var b=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?nocache='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&b&&m[1]!==b){location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -111,6 +111,8 @@ main{max-width:760px;margin:0 auto;padding:8px 16px 120px}
   <div class="fcard">
     <h3>Jouw wandeling</h3>
     <div class="stats"><div><b id="fKm">–</b><span>kilometer</span></div><div><b id="fTime">–</b><span>onderweg</span></div><div><b id="fStops">–</b><span>hoogtepunten</span></div></div>
+    <div class="fbtns" style="margin:0 0 14px"><button class="main" id="fWalked" type="button">✓ Ik heb deze wandeling gelopen</button></div>
+    <p class="fsmall" id="fWalkedOn" style="margin:0 0 12px;font-size:15px" hidden></p>
     <label for="fNote" class="fsmall" style="display:block;margin:0 0 6px">Wat bleef je bij? (blijft op je telefoon)</label>
     <textarea id="fNote" placeholder="Bijvoorbeeld: met wie je liep, het weer, je mooiste moment"></textarea>
     <div class="fbtns">
@@ -180,13 +182,13 @@ function render(){
  $('name').textContent=s.name; $('story').textContent=s.story;
  if(cur<N-1){$('go').hidden=false;$('goHead').textContent=`Loop zo naar ${cur+1===N-1?'het station':(cur+1)+' · '+S[cur+1].name} · ± ${D.legd[cur]} m`;$('goText').textContent=s.go;$('legInfo').textContent=`Op de kaart: de weg naar ${cur+1===N-1?'het station':'stop '+(cur+1)}`}
  else{$('go').hidden=true;$('legInfo').textContent='De hele route'}
- if(typeof showFinish==='function')showFinish(cur===N-1); if(cur>0&&typeof markStart==='function')markStart();
+ if(typeof showFinish==='function')showFinish(cur===N-1);
  $('prev').disabled=cur===0; $('next').disabled=cur===N-1; $('next').textContent=cur===N-2?'Aankomst →':'Volgende →';
  $('dots').querySelectorAll('button').forEach((b,i)=>b.className=i===cur?'cur':i<cur?'done':'');
  view(); stopSpeak(); if(typeof me!=='undefined'&&me)onPos(null);
  try{localStorage.setItem('gids2-stop',cur)}catch(e){}
 }
-function go(i,auto){cur=Math.max(0,Math.min(N-1,i));whole=false;$('zoomBtn').textContent='Hele route';render();window.scrollTo({top:0,behavior:'smooth'});if(auto){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}speak()}}
+function go(i,auto){cur=Math.max(0,Math.min(N-1,i));whole=false;$('zoomBtn').textContent='Hele route';if(auto&&cur===N-1)arrived();render();window.scrollTo({top:0,behavior:'smooth'});if(auto){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}speak()}}
 $('dots').innerHTML=S.slice(0,N-1).map((s,i)=>`<button type="button" aria-label="${i?('Stop '+i):'Start'}">${label(i)}</button>`).join('')+`<button type="button" aria-label="Aankomst">✓</button>`;
 $('dots').querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 $('prev').addEventListener('click',()=>go(cur-1));
@@ -203,7 +205,14 @@ function vScore(v){const n=v.name+' '+(v.voiceURI||'');let s=/^nl[-_]nl/i.test(v
 // Leons eigen stem: vooraf ingesproken mp3 per stop (audio/stop-NN.mp3); anders de toestelstem
 const aud=new Audio();aud.preload='none';let audT=0;
 function useLeon(){return (LS.get('gids-stem')||'__leon')==='__leon'}
-async function playLeon(i,secs){try{clearTimeout(audT);aud.pause();aud.src='audio/stop-'+String(i).padStart(2,'0')+'.mp3';aud.playbackRate=Math.max(0.7,Math.min(1.3,rate/0.95));aud.onended=()=>setBtn(false);await aud.play();if(secs)audT=setTimeout(()=>aud.pause(),secs*1000);return true}catch(e){return false}}
+async function playLeon(i,secs){try{clearTimeout(audT);aud.pause();aud.src='audio/stop-'+String(i).padStart(2,'0')+'.mp3';aud.playbackRate=Math.max(0.7,Math.min(1.3,rate/0.95));aud.onended=()=>setBtn(false);await aud.play();if(secs)audT=setTimeout(()=>aud.pause(),secs*1000);return true}catch(e){return !!e&&e.name==='AbortError'}} /* AbortError: ingehaald door een volgende stop of Stoppen, dus geen toestelstem */
+// iPhone: geluid mag pas vanzelf spelen nadat dezelfde speler eenmaal na een tik heeft gespeeld
+const STIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+function unlockAudio(){
+ try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){} /* toestelstem als reserve */
+ if(speaking)return;if(cur===0){speak();return}
+ try{aud.onended=null;aud.src=STIL;aud.play().catch(()=>{})}catch(e){}
+}
 let voices=[],voice=null,rate=+(LS.get('gids-tempo')||0.95);
 function loadVoices(){let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
  voices=all.filter(v=>/^nl/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
@@ -268,7 +277,7 @@ function onPos(pos){
 function onErr(e){if(e.code!==1&&me)return;status(e.code===1?'Locatie niet toegestaan. Zet locatie aan voor deze site in je instellingen, of tik zelf op Volgende.':'Locatie nog niet gevonden… even geduld.',e.code===1)}
 async function startGPS(){
  if(started)return; started=true; markStart(); $('startgps').textContent='📍 Locatie staat aan'; $('startgps').disabled=true;
- try{sayAll(['De wandeling begint.'],()=>{})}catch(e){}
+ if(useLeon())unlockAudio();else if(!speaking)try{sayAll(['De wandeling begint.'],()=>{})}catch(e){}
  try{lock=await navigator.wakeLock.request('screen');document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&started){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}})}catch(e){}
  if(!('geolocation' in navigator)){status('Deze browser kan je locatie niet volgen. Tik zelf op Volgende.',true);return}
  status('Locatie zoeken…');
@@ -280,7 +289,16 @@ $('startgps').addEventListener('click',startGPS);
 const CH=2, TITLE='Sint Servaas en het Vrijthof', K='gids'+CH+'-';
 const kmPlan=(D.legd.reduce((a,b)=>a+b,0)/1000);
 function nowT(){return Date.now()}
-function markStart(){if(!LS.get(K+'t0'))LS.set(K+'t0',String(nowT()))}
+const dayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* begin van de wandeling: alleen via de knop Start. Later op dezelfde dag verdergaan houdt de begintijd. */
+function markStart(){const t0=+LS.get(K+'t0')||0;if(t0&&cur>0&&dayOf(t0)===dayOf(nowT()))return;
+ ['t1','dist'].forEach(k=>{try{localStorage.removeItem(K+k)}catch(e){}});LS.set(K+'t0',String(nowT()))}
+/* gelopen: bladeren telt niet, alleen aankomen met de locatie aan of zelf op de knop tikken */
+const WID='2.1';
+const readJ=k=>{try{return JSON.parse(LS.get(k)||'{}')||{}}catch(e){return {}}};
+function walkedOn(){const g=readJ('wm-gelopen');return g[WID]||(WID.endsWith('.1')&&g[CH])||null}
+function markWalked(){if(walkedOn())return;const g=readJ('wm-gelopen'),p=readJ('wm-gepland');g[WID]=dayOf(+LS.get(K+'t1')||nowT());delete p[WID];LS.set('wm-gelopen',JSON.stringify(g));LS.set('wm-gepland',JSON.stringify(p))}
+function arrived(){LS.set(K+'t1',String(nowT()));if(+(LS.get(K+'dist')||0)>1000)markWalked()}
 function fmtDur(ms){const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' u '+String(m%60).padStart(2,'0')}
 function summary(){
  const t0=+LS.get(K+'t0')||0,t1=+LS.get(K+'t1')||0,gk=+(LS.get(K+'dist')||0)/1000;
@@ -290,18 +308,19 @@ function shareText(){const m=summary(),note=($('fNote').value||'').trim();
  return `Op ${m.date} liep ik hoofdstuk ${CH} van de Biografie van Maastricht: ${TITLE}. ${m.km} km${m.dur?', '+m.dur+' onderweg':''}, langs ${m.stops} hoogtepunten.`+(note?`\n\n${note}`:'')+`\n\nLoop hem zelf, met luistergids: ${location.origin+location.pathname}`}
 function showFinish(on){
  $('finish').hidden=!on; $('startgps').hidden=on&&!started; if(!on)return;
- if(!LS.get(K+'t1'))LS.set(K+'t1',String(nowT()));
- try{const g=JSON.parse(LS.get('wm-gelopen')||'{}');const W=CH+'.1';if(g[CH]){g[W]=g[W]||g[CH];delete g[CH]}if(!g[W]){g[W]=new Date().toISOString().slice(0,10);}{LS.set('wm-gelopen',JSON.stringify(g))}}catch(e){}
+ if(started&&!LS.get(K+'t1'))LS.set(K+'t1',String(nowT()));
+ const wd=walkedOn();$('fWalked').hidden=!!wd;$('fWalkedOn').hidden=!wd;if(wd)$('fWalkedOn').textContent='✓ Gelopen op '+new Date(wd+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long'})+'. Klopt dat niet? Vink hem uit bij Wandelingen.';
  const m=summary();$('fKm').textContent=m.km;$('fTime').textContent=m.dur||'–';$('fStops').textContent=m.stops;
  $('fNote').value=LS.get(K+'note')||'';
  $('fMail').href='mailto:?subject='+encodeURIComponent('Wandeling: '+TITLE)+'&body='+encodeURIComponent(shareText());
 }
+$('fWalked').addEventListener('click',()=>{markWalked();showFinish(true)});
 $('fNote').addEventListener('input',e=>{LS.set(K+'note',e.target.value);$('fMail').href='mailto:?subject='+encodeURIComponent('Wandeling: '+TITLE)+'&body='+encodeURIComponent(shareText())});
 $('fShare').addEventListener('click',async()=>{const text=shareText();
  if(navigator.share){try{await navigator.share({title:'Wandeling: '+TITLE,text});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);$('fMsg').textContent='Tekst gekopieerd. Plak hem in een bericht of mail.'}catch(e){location.href=$('fMail').href}});
 $('fCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText());$('fMsg').textContent='Tekst gekopieerd.'}catch(e){$('fMsg').textContent='Kopiëren lukt hier niet; gebruik Delen of Mail.'}});
-$('fReset').addEventListener('click',()=>{['t0','t1','dist','note'].forEach(k=>{try{localStorage.removeItem(K+k)}catch(e){}});go(0)});
+$('fReset').addEventListener('click',()=>{['t0','t1','dist','note'].forEach(k=>{try{localStorage.removeItem(K+k)}catch(e){}});if(started)LS.set(K+'t0',String(nowT()));go(0)});
 
 render();
 if(window.claude&&claude.use)claude.use('tts').then(t=>{if(t){tts=t;try{t.onState(({state})=>{if(state==='idle')setBtn(false)})}catch(e){}}}).catch(()=>{});
