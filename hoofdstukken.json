@@ -1,6 +1,6 @@
 {
  "titel": "Biografie van Maastricht",
- "bijgewerkt": "2026-12-21",
+ "bijgewerkt": "2026-12-22",
  "hoofdstukken": [
   {
    "nr": 1,
@@ -73,8 +73,19 @@
   {
    "nr": 8,
    "titel": "Vesting Maastricht",
-   "waar": "Hoge Fronten, Lindenkruis, Linie van Du Moulin, kazematten",
-   "wandelingen": 3
+   "waar": "Hoge Fronten, Lage Fronten, Fort Willem, kazematten Waldeck",
+   "wandelingen": 3,
+   "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-8/",
+   "km": 6.6,
+   "url2": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-8/wandeling-2/",
+   "km2": 7.4,
+   "url3": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-8/wandeling-3/",
+   "km3": 7.5,
+   "namen": [
+    "De Hoge Fronten",
+    "Lage Fronten en Fort Willem",
+    "De verdwenen ring"
+   ]
   },
   {
    "nr": 9,
