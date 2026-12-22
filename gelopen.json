@@ -1,12 +1,12 @@
 {
  "uitleg": "Gelopen en ingeplande wandelingen, gedeeld tussen al je apparaten. Sleutel = hoofdstuk.wandeling. Bijgewerkt met de knop Bijwerken in Mijn wandeljaar.",
- "versie": 1,
- "bijgewerkt": "2026-12-21T19:54:10.032Z",
+ "versie": 2,
+ "bijgewerkt": "2026-12-22T17:37:10.271Z",
  "gelopen": {
   "1.1": "2026-12-15",
   "2.1": "2026-12-16"
  },
  "gepland": {
-  "3.1": "2026-12-21"
+  "3.1": "2026-12-23"
  }
 }
