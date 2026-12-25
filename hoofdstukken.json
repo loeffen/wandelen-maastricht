@@ -1,6 +1,6 @@
 {
  "titel": "Biografie van Maastricht",
- "bijgewerkt": "2026-12-22",
+ "bijgewerkt": "2026-12-25",
  "hoofdstukken": [
   {
    "nr": 1,
@@ -90,8 +90,10 @@
   {
    "nr": 9,
    "titel": "D'Artagnan en de belegeringen",
-   "waar": "Aldenhofpark, Waldeckpark, Tongerseplein",
-   "wandelingen": 1
+   "waar": "Waldeckpark, musketiersbuurt, Wolder",
+   "wandelingen": 1,
+   "url": "https://loeffen.github.io/wandelen-maastricht/hoofdstuk-9/",
+   "km": 10.2
   },
   {
    "nr": 10,
