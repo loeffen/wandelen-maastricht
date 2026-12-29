@@ -55,7 +55,8 @@ document.body.insertAdjacentHTML('afterbegin',`<svg id="map" role="img" aria-lab
     <div class="dots" id="dots"></div>
     <details class="voice" id="voiceBox"><summary>Stem en tempo</summary>
       <div class="row"><select id="vSel" aria-label="Stem"></select><select id="vRate" aria-label="Tempo"><option value="0.85">Rustig</option><option value="0.95">Normaal</option><option value="1.05">Vlot</option></select><button id="vTry" type="button">Probeer</button></div>
-      <p>De gids kiest zelf de mooiste Nederlandse stem op je telefoon. Klinkt die nog robotachtig, download dan een betere stem. <b>iPhone:</b> Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands, en kies een stem met <i>(Verbeterd)</i> of <i>(Premium)</i>. <b>Android:</b> Instellingen › Tekst-naar-spraak › Google › Nederlands downloaden. Laad daarna deze pagina opnieuw.</p>
+      <p>Computerstem: <a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS van Kyutai</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>).</p>
+      <p>Lukt dat geluid niet, dan leest je telefoon zelf voor met zijn mooiste Nederlandse stem. Klinkt die robotachtig, download dan een betere stem. <b>iPhone:</b> Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands, en kies een stem met <i>(Verbeterd)</i> of <i>(Premium)</i>. <b>Android:</b> Instellingen › Tekst-naar-spraak › Google › Nederlands downloaden. Laad daarna deze pagina opnieuw.</p>
     </details>
     <p class="note eyebrow">${esc(G.regel)}</p>
   <p class="note">Tik op <i>Start de wandeling</i> en sta je locatie toe. De gids volgt dan waar je bent, laat je blauwe stip zien en leest het verhaal vanzelf voor zodra je bij een hoogtepunt komt. Houd je scherm aan. Zonder locatie werkt hij ook: tik dan zelf op het pijltje naar rechts. Kaartgegevens © OpenStreetMap-bijdragers.</p>
@@ -171,7 +172,8 @@ const NOVELTY=/^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley|alber
 function vScore(v){const n=v.name+' '+(v.voiceURI||'');let s=/^nl[-_]nl/i.test(v.lang)?10:6;
  if(/premium/i.test(n))s+=60;if(/enhanced|verbeterd|neural|natural|online/i.test(n))s+=45;if(/siri/i.test(n))s+=40;if(/google/i.test(n))s+=30;if(/microsoft/i.test(n))s+=20;
  if(NOVELTY.test(v.name))s-=100;return s}
-// Leons eigen stem: vooraf ingesproken mp3 per stop (audio/stop-NN.mp3); anders de toestelstem
+// Vaste stem (Pocket TTS, daan): vooraf ingesproken mp3 per stop (audio/stop-NN.mp3); anders de toestelstem.
+// De bewaarde keuze heet nog '__leon' van de vorige stem; zo laten, anders vervalt de keuze op de telefoon.
 const aud=new Audio();aud.preload='none';let audT=0,pauze=-1; /* pauze = de stop waarvan de opname halverwege stilstaat */
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function balk(){const aan=/stop-\d+\.mp3$/.test(aud.src)&&(speaking||pauze===cur)&&aud.duration>0;$('pbar').style.width=aan?aud.currentTime/aud.duration*100+'%':'0';$('lTijd').textContent=aan?mmss(Math.max(0,aud.duration-aud.currentTime)):''}
@@ -190,7 +192,7 @@ function loadVoices(){let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
  voices=all.filter(v=>/^nl/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));
  const saved=LS.get('gids-stem');voice=voices.find(v=>v.voiceURI===saved)||voices[0]||null;
  const sel=$('vSel');sel.textContent='';
- {const o=document.createElement('option');o.value='__leon';o.textContent='Leon (eigen stem)';o.selected=useLeon();sel.appendChild(o)}
+ {const o=document.createElement('option');o.value='__leon';o.textContent='Vaste stem (Daan)';o.selected=useLeon();sel.appendChild(o)}
  if(!voices.length){const o=document.createElement('option');o.value='';o.textContent='Standaardstem';sel.appendChild(o);return}
  voices.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name.replace(/\s*\((?:Nederlands|Dutch).*$/i,'')+(/be/i.test(v.lang)?' · Vlaams':'')+(NOVELTY.test(v.name)?' · grappig':'');if(v===voice&&!useLeon())o.selected=true;sel.appendChild(o)})}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
@@ -212,7 +214,7 @@ function sayAll(parts,done){try{speechSynthesis.cancel()}catch(e){}
  const list=parts.flatMap(chunks);if(!list.length){done();return}
  list.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);u.lang=voice?voice.lang:'nl-NL';if(voice)u.voice=voice;u.rate=rate;u.pitch=1;
   if(i===list.length-1)u.onend=u.onerror=done;speechSynthesis.speak(u)})}
-// voorlezen: Leons opname, anders de stem van het toestel
+// voorlezen: de ingesproken mp3, anders de stem van het toestel
 function setBtn(on){speaking=on;$('listen').classList.toggle('on',on);$('lIcon').innerHTML=on?PAUZE:SPEEL;$('lText').textContent=on?'Pauze':pauze===cur?'Verder':'Luister'}
 function stopSpeak(){pauze=-1;try{aud.pause();clearTimeout(audT)}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn(false);balk()}
 async function speak(){
